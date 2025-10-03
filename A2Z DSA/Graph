@@ -1,0 +1,2301 @@
+18/06/25
+Graph
+
+Types of graph:
+- directed graph
+- undirected graph
+
+
+Degrees of Path (undirected graph):
+- number of edges that are attached in undirected graph
+ total degree of graph = 2 * no. of edges
+
+
+for Directed graph: Indegree and outDegree
+
+
+edge weight
+
+
+Graph Representation c++:
+(i) Adjacency matrix
+(ii) List
+
+
+
+
+BFS:
+TC:O(N) + O(2E) (total degrees)
+
+vector<int> bfs(vector<vector<int>> &adj) {
+        // Code here
+        int n = adj.size();
+        int visited[n] = {0};
+        
+        visited[0]=1;
+        queue<int> q;
+        q.push(0);
+        
+        vector<int> ans;
+        
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+            
+            for(auto it: adj[node]) {
+                if(!visited[it]) {
+                    visited[it]=1;
+                    q.push(it);
+                }
+            }
+        }
+        
+        return ans;
+    }
+
+
+DFS:
+TC: O(N) + 2(E)
+SC:O(N)
+    vector<int> ans;
+    
+    void dfs(int node, vector<int> &visited, vector<vector<int>>& adj) {
+        visited[node] = 1;
+        ans.push_back(node);
+        
+        for(auto it:adj[node]) {
+            if(!visited[it]) {
+                dfs(it, visited, adj);
+            }
+        }
+    }
+    vector<int> dfs(vector<vector<int>>& adj) {
+        // Code here
+        vector<int> visited(adj.size(), 0);
+        dfs(0,visited,adj);
+        return ans;
+    }
+
+
+
+Number of province
+SC: O(N) + O(N)
+TC: O(N) + O(V+ 2E)
+
+    void dfs(int node, vector<vector<int>>& adj, vector<int>& visited) {
+        visited[node] = 1;
+        // for (auto it : adj[node]) {
+        //     if (!visited[it]) {
+        //         dfs(it, adj, visited);
+        //     }
+        // }
+
+        for (int i = 0; i < adj.size(); i++) {
+            if (!visited[i] && adj[node][i]) {
+                dfs(i, adj, visited);
+            }
+        }
+    }
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        int ans = 0;
+        int n = isConnected.size();
+        vector<int> visited(n, 0);
+
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                ans++;
+                dfs(i, isConnected, visited);
+            }
+        }
+        return ans;
+    }
+
+
+21/06
+Rotten oranges
+TC:O(N*M)
+SC:O(N*M)
+
+
+int n = grid.size();
+        int m = grid[0].size();
+
+        queue<pair<pair<int, int>, int>> q;
+
+        int visited[n][m];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (grid[i][j] == 2) {
+                    q.push({{i, j}, 0});
+                    visited[i][j] = 2;
+                } else {
+                    visited[i][j] = 0;
+                }
+            }
+        }
+
+        int time = 0;
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+
+        while (!q.empty()) {
+            int r = q.front().first.first;
+            int c = q.front().first.second;
+            int t = q.front().second;
+
+            time = max(time, t);
+            q.pop();
+
+            for (int i = 0; i < 4; i++) {
+                int nRow = r + x[i];
+                int nCol = c + y[i];
+
+                if (nRow >= 0 && nRow < n && nCol >= 0 && nCol < m &&
+                    visited[nRow][nCol] == 0 && grid[nRow][nCol] == 1) {
+                    q.push({{nRow, nCol}, t + 1});
+                    visited[nRow][nCol] = 2;
+                }
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (visited[i][j] != 2 && grid[i][j] == 1) {
+                    return -1;
+                }
+            }
+        }
+        return time;
+
+
+
+Flood fill
+
+TC:O(N*M)
+SC:O(N*M) + O(N*M)
+
+void dfs(int row, int col, vector<vector<int>>& ans,
+             vector<vector<int>>& image, int newColor, int initialColor) {
+        ans[row][col] = newColor;
+
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+        int n = image.size();
+        int m = image[0].size();
+        for (int i = 0; i < 4; i++) {
+            int nRow = row + x[i];
+            int nCol = col + y[i];
+
+            if (nRow >= 0 && nRow < n && nCol >= 0 && nCol < m &&
+                image[nRow][nCol] == initialColor &&
+                ans[nRow][nCol] != newColor) {
+                dfs(nRow, nCol, ans, image, newColor, initialColor);
+            }
+        }
+    }
+    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc,
+                                  int color) {
+        int initialColor = image[sr][sc];
+        vector<vector<int>> ans = image;
+
+        dfs(sr, sc, ans, image, color, initialColor);
+        return ans;
+    }
+
+
+
+
+
+Cycle Detection in unirected Graph
+
+using BFS:
+TC: O(N+2E)
+SC:O(N)
+bool detect(int src, vector<vector<int>> &edges, vector<bool> &visited) {
+        visited[src] =true;
+        queue<pair<int,int>> q;
+        q.push({src,-1});
+        
+        while(!q.empty()) {
+            int node = q.front().first;
+            int parent = q.front().second;
+            q.pop();
+            
+            for(auto adj: edges[node]) {
+                if(!visited[adj]) {
+                    visited[adj] = 1;
+                    q.push({adj,node});
+                }
+                else if(parent != adj) {
+                    return true;
+                }
+            }
+            
+        }
+        return false;
+    }
+  
+    bool isCycle(int V, vector<vector<int>>& edges) {
+        // Code here
+        
+        vector<vector<int>> adj(V);
+        for(auto &e: edges){
+            int u=e[0], v=e[1];
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+        }
+        
+        vector<bool> visited(V,false);
+        
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                if(detect(i, adj, visited)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+        
+    }
+
+
+
+using DFS:
+SC:O(N)
+TC:O(N+2E)
+
+
+bool dfs(int node, vector<vector<int>> &edges, vector<bool> &visited, int parent) {
+        visited[node] =true;
+        for(auto adj: edges[node]) {
+            if(!visited[adj]) {
+                if(dfs(adj,edges,visited,node)) {
+                    return true;
+                }
+            }
+            else if(adj!=parent) {
+                return true;
+            }
+        }
+        return false;
+        
+    }
+
+bool isCycle(int V, vector<vector<int>>& edges) {
+        // Code here
+        
+        vector<vector<int>> adj(V);
+        for(auto &e: edges){
+            int u=e[0], v=e[1];
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+        }
+        
+        vector<bool> visited(V,false);
+        
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                // if(bfs(i, adj, visited)) {
+                //     return true;
+                // }
+                
+                if(dfs(i,adj,visited,-1)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+        
+    }
+
+
+01 Matrix:
+TC:O(N*M)
+SC:O(N*M)
+
+int n = mat.size();
+        int m = mat[0].size();
+
+        queue<pair<pair<int, int>, int>> q;
+
+        vector<vector<int>> visited(n, vector<int>(m, 0));
+        vector<vector<int>> ans(n, vector<int>(m, 0));
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (mat[i][j] == 0) {
+                    q.push({{i, j}, 0});
+                    visited[i][j] = 1;
+                } else {
+                    visited[i][j] = 0;
+                }
+            }
+        }
+
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+
+        while (!q.empty()) {
+            int row = q.front().first.first;
+            int col = q.front().first.second;
+            int steps = q.front().second;
+            q.pop();
+
+            ans[row][col] = steps;
+
+            for (int i = 0; i < 4; i++) {
+                int nRow = row + x[i];
+                int nCol = col + y[i];
+
+                if (nRow >= 0 && nRow < n && nCol >= 0 && nCol < m &&
+                    !visited[nRow][nCol]) {
+                        visited[nRow][nCol] =1;
+                    q.push({{nRow, nCol}, steps + 1});
+                }
+            }
+        }
+        return ans;
+
+
+
+
+
+Surrounded regions
+TC:O(N*M)
+SC:O(N*M)
+
+
+
+void dfs(int row, int col, vector<vector<int>>& visited,
+             vector<vector<char>>& board, int n, int m) {
+        visited[row][col] = 1;
+
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+
+        for (int i = 0; i < 4; i++) {
+            int nRow = row + x[i];
+            int nCol = col + y[i];
+
+            if (nRow >= 0 && nRow < n && nCol >= 0 && nCol < m &&
+                !visited[nRow][nCol] && board[nRow][nCol] == 'O') {
+                dfs(nRow, nCol, visited, board, n, m);
+            }
+        }
+    }
+    void solve(vector<vector<char>>& board) {
+        int n = board.size();
+        int m = board[0].size();
+
+        vector<vector<int>> visited(n, vector<int>(m, 0));
+
+        // for(int i=0;i<n;i++) {
+        //     for(int j=0;j<m;j++) {
+        //         if(i==0 || i==n-1 || j==0 || j==n-1 && !visites[i][j]) {
+
+        //         }
+        //     }
+        // }
+
+        for (int j = 0; j < m; j++) {
+            if (!visited[0][j] && board[0][j] == 'O') {
+                dfs(0, j, visited, board, n, m);
+            }
+            if (!visited[n - 1][j] && board[n - 1][j] == 'O') {
+                dfs(n - 1, j, visited, board, n, m);
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            if (!visited[i][0] && board[i][0] == 'O') {
+                dfs(i, 0, visited, board, n, m);
+            }
+            if (!visited[i][m - 1] && board[i][m - 1] == 'O') {
+                dfs(i, m - 1, visited, board, n, m);
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (!visited[i][j] && board[i][j] == 'O') {
+                    board[i][j] = 'X';
+                }
+            }
+        }
+    }
+
+
+
+
+Number of enclaves
+
+int n = grid.size();
+        int m = grid[0].size();
+
+        queue<pair<int, int>> q;
+        vector<vector<int>> visited(n, vector<int>(m, 0));
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (i == 0 || i == n - 1 || j == 0 || j == m - 1) {
+                    if (grid[i][j] == 1) {
+                        q.push({i, j});
+                        visited[i][j] = 1;
+                    }
+                }
+            }
+        }
+
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+        while (!q.empty()) {
+            int r = q.front().first;
+            int c = q.front().second;
+            q.pop();
+
+            for (int i = 0; i < 4; i++) {
+                int nRow = r + x[i];
+                int nCol = c + y[i];
+
+                if (nRow >= 0 && nRow < n && nCol >= 0 && nCol < m &&
+                    !visited[nRow][nCol] && grid[nRow][nCol] == 1) {
+                    visited[nRow][nCol] = 1;
+                    q.push({nRow, nCol});
+                }
+            }
+        }
+
+        int ans = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (!visited[i][j] && grid[i][j] == 1) {
+                    ans++;
+                }
+            }
+        }
+        return ans;
+
+
+
+
+check graph is Bipartite graph
+TC:O(V+2E)
+SC:O(V)
+
+
+bool dfs(int node, int col, vector<int>& visited,
+             vector<vector<int>>& graph) {
+        visited[node] = col;
+
+        for (auto it : graph[node]) {
+            if (visited[it] == -1) {
+                if (dfs(it, !col, visited, graph) == false)
+                    return false;
+            } else if (visited[it] == col) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool bfs(int i, vector<int>& visited, vector<vector<int>>& graph) {
+        queue<int> q;
+        q.push(i);
+
+        visited[i] = 0;
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+
+            for (auto it : graph[node]) {
+                if (visited[it] == -1) {
+                    visited[it] = !visited[node];
+                    q.push(it);
+                } else if (visited[it] == visited[node]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+
+    bool isBipartite(vector<vector<int>>& graph) {
+        int n = graph.size();
+        vector<int> visited(n, -1);
+
+        //for (int i = 0; i < n; i++) {
+        //    if (visited[i] == -1) {
+        //        if (dfs(i, 0, visited, graph) == false)
+        //            return false;
+        //    }
+        //}
+
+        for (int i = 0; i < n; i++) {
+            if (visited[i] == -1) {
+                if (bfs(i, visited, graph) == false)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+
+
+
+
+
+Word ladder -1
+TC: N * word.length * 26 * logN
+
+
+queue<pair<string, int>> q;
+        q.push({beginWord, 1});
+        unordered_set<string> st(wordList.begin(), wordList.end());
+
+        st.erase(beginWord);
+        while (!q.empty()) {
+            string word = q.front().first;
+            int steps = q.front().second;
+
+            q.pop();
+            if (word == endWord)
+                return steps;
+            for (int i = 0; i < word.size(); i++) {
+                char original = word[i];
+                for (char ch = 'a'; ch <= 'z'; ch++) {
+                    word[i] = ch;
+                    if (st.find(word) != st.end()) {
+                        st.erase(word);
+                        q.push({word, steps + 1});
+                    }
+                }
+                word[i] = original;
+            }
+        }
+
+        return 0;
+
+
+
+word ladder - II
+(i) Better
+// User function Template for C++
+
+class Solution {
+  public:
+    vector<vector<string>> findSequences(string beginWord, string endWord,
+                                         vector<string>& wordList) {
+        // code here
+        unordered_set<string> st(wordList.begin(),wordList.end());
+        queue<vector<string>> q;
+        st.erase(beginWord);
+        
+        q.push({beginWord});
+        
+        vector<string> used;
+        used.push_back(beginWord);
+        int level=0;
+            
+        vector<vector<string>> ans;
+        while(!q.empty()) {
+            vector<string> vec = q.front();
+            q.pop();
+            //erase all words per level
+            if(vec.size()>level) {
+                level++;
+                for(auto it: used) {
+                    st.erase(it);
+                }
+                used.clear();
+            }
+            
+            
+            string word = vec.back();
+            
+            if(word==endWord) {
+                if(ans.size()==0) ans.push_back(vec);
+                else if (ans[0].size()==vec.size()) {
+                    ans.push_back(vec);
+                }
+            }
+            
+            for(int i=0;i<word.size();i++) {
+                char original = word[i];
+                for (char ch = 'a'; ch <= 'z'; ch++) {
+                    word[i] = ch;
+                    if (st.find(word) != st.end()) {
+                        vec.push_back(word);
+                        q.push(vec);
+                        
+                        //mark as used
+                        used.push_back(word);
+                        vec.pop_back();
+                    }
+                }
+                word[i] = original;
+            }
+        }
+        return ans;
+    }
+};
+
+
+(ii)Optimal
+
+
+class Solution {
+public:
+    unordered_map<string, int> mp;
+    vector<vector<string>> ans;
+
+    void dfs(string endWord, vector<string>& temp, string beginWord) {
+        if (beginWord == endWord) {
+            reverse(temp.begin(), temp.end());
+            ans.push_back(temp);
+            reverse(temp.begin(), temp.end());
+            return;
+        }
+        int sz = endWord.size();
+        int steps = mp[endWord];
+        for (int i = 0; i < sz; i++) {
+            char original = endWord[i];
+            for (char ch = 'a'; ch <= 'z'; ch++) {
+                endWord[i] = ch;
+                if (mp.find(endWord) != mp.end() && mp[endWord] + 1 == steps) {
+                    temp.push_back(endWord);
+                    dfs(endWord, temp, beginWord);
+                    temp.pop_back();
+                }
+            }
+            endWord[i] = original;
+        }
+    }
+    vector<vector<string>> findLadders(string beginWord, string endWord,
+                                       vector<string>& wordList) {
+        queue<string> q;
+        unordered_set<string> st(wordList.begin(), wordList.end());
+
+        q.push(beginWord);
+        mp[beginWord] = 1;
+        int sz = beginWord.size();
+        st.erase(beginWord);
+
+        while (!q.empty()) {
+            string word = q.front();
+            int steps = mp[word];
+            q.pop();
+            if (word == endWord)
+                break;
+            for (int i = 0; i < sz; i++) {
+                char original = word[i];
+                for (char ch = 'a'; ch <= 'z'; ch++) {
+                    word[i] = ch;
+                    if (st.count(word)) {
+                        q.push(word);
+                        st.erase(word);
+                        mp[word] = steps + 1;
+                    }
+                }
+                word[i] = original;
+            }
+        }
+
+        if (mp.find(endWord) != mp.end()) {
+            vector<string> temp;
+            temp.push_back(endWord);
+            dfs(endWord, temp, beginWord);
+        }
+        return ans;
+    }
+};
+
+
+
+Detect cycle in directed graph (DFS)
+TC: O(V+E)
+SC: O(2V)
+
+
+    bool dfs(int node, vector<vector<int>> &adj, vector<int> &visited, vector<int> &pathVisited) {
+        visited[node]=1;
+        pathVisited[node]=1;
+        
+        for(auto it: adj[node]) {
+            if(!visited[it]) {
+                if(dfs(it,adj,visited,pathVisited)==true) {
+                    return true;
+                }
+            }
+            else if(pathVisited[it]) {
+                return true;
+            }
+        }
+        
+        pathVisited[node]=0;
+        return false;
+    }
+  
+    bool isCyclic(int V, vector<vector<int>> &edges) {
+        // code here
+        vector<vector<int>> adj(V);
+        for(auto &e: edges){
+            int u=e[0], v=e[1];
+            adj[u].push_back(v);
+        }
+        
+        vector<int> visited(V,0);
+        vector<int> pathVisited(V,0);
+        
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                if(dfs(i,adj,visited,pathVisited)==true) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+
+
+
+Detect cycle in directed graph (BFS) (using topological sort):
+vector<int> inDegree(V,0);
+        
+        vector<vector<int>> adj(V);
+        for(auto &e: edges){
+            int u=e[0], v=e[1];
+            adj[u].push_back(v);
+        }
+        
+        for(int i=0;i<V;i++) {
+            for(auto it: adj[i]) {
+                inDegree[it]++;
+            }
+        }
+        
+        queue<int> q;
+        for(int i=0;i<V;i++) {
+            if(inDegree[i]==0) {
+                q.push(i);
+            }
+        }
+        
+        int count = 0;
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            count++;
+            
+            for(auto it: adj[node]) {
+                inDegree[it]--;
+                if(inDegree[it]==0) q.push(it);
+            }
+        }
+        
+        if(count < V) return true;
+        return false;
+
+
+
+TopologicalSort (only exists on DAG) (DFS):
+TC:O(V+E)
+
+    void dfs(int node, vector<int> &visited, vector<vector<int>> &adj, stack<int> &st) {
+        visited[node]=1;
+        for(auto it:adj[node]) {
+            if(!visited[it]) {
+                dfs(it,visited, adj, st);
+            }
+        }
+        st.push(node);
+    }
+    vector<int> topoSort(int V, vector<vector<int>>& edges) {
+        // code here
+        vector<int> visited(V,0);
+        stack<int> st;
+        
+        vector<vector<int>> adj(V);
+        for(auto &e: edges){
+            int u=e[0], v=e[1];
+            adj[u].push_back(v);
+        }
+        
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                dfs(i,visited, adj, st);
+            }
+        }
+        
+        vector<int> ans;
+        while(!st.empty()) {
+            ans.push_back(st.top());
+            st.pop();
+        }
+        return ans;
+    }
+
+
+
+
+Topological sorting(Kahn's algorith /BFS):
+TC: O(V+E)
+
+ vector<int> inDegree(V,0);
+        
+        vector<vector<int>> adj(V);
+        for(auto &e: edges){
+            int u=e[0], v=e[1];
+            adj[u].push_back(v);
+        }
+        
+        for(int i=0;i<V;i++) {
+            for(auto it: adj[i]) {
+                inDegree[it]++;
+            }
+        }
+        
+        queue<int> q;
+        for(int i=0;i<V;i++) {
+            if(inDegree[i]==0) {
+                q.push(i);
+            }
+        }
+        
+        vector<int> ans;
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+            
+            for(auto it: adj[node]) {
+                inDegree[it]--;
+                if(inDegree[it]==0) q.push(it);
+            }
+        }
+        return ans;
+
+
+
+
+course schedule I
+
+int V = numCourses;
+        vector<int> inDegree(V, 0);
+
+        vector<vector<int>> adj(V);
+        for (auto& e : prerequisites) {
+            int u = e[0], v = e[1];
+            adj[v].push_back(u);
+        }
+
+        for (int i = 0; i < V; i++) {
+            for (auto it : adj[i]) {
+                inDegree[it]++;
+            }
+        }
+
+        queue<int> q;
+        for (int i = 0; i < V; i++) {
+            if (inDegree[i] == 0) {
+                q.push(i);
+            }
+        }
+
+        vector<int> ans;
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+
+            for (auto it : adj[node]) {
+                inDegree[it]--;
+                if (inDegree[it] == 0)
+                    q.push(it);
+            }
+        }
+        if (ans.size() == numCourses)
+            return true;
+        return false;
+
+
+
+course schedule - II
+
+int V = numCourses;
+        vector<int> inDegree(V, 0);
+
+        vector<vector<int>> adj(V);
+        for (auto& e : prerequisites) {
+            int u = e[0], v = e[1];
+            adj[v].push_back(u);
+        }
+
+        for (int i = 0; i < V; i++) {
+            for (auto it : adj[i]) {
+                inDegree[it]++;
+            }
+        }
+
+        queue<int> q;
+        for (int i = 0; i < V; i++) {
+            if (inDegree[i] == 0) {
+                q.push(i);
+            }
+        }
+
+        vector<int> ans;
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+
+            for (auto it : adj[node]) {
+                inDegree[it]--;
+                if (inDegree[it] == 0)
+                    q.push(it);
+            }
+        }
+        if (ans.size() == numCourses)
+            return ans;
+        return {};
+
+
+
+
+Eventual safe states
+
+int n = graph.size();
+        vector<vector<int>> rev(n);
+        vector<int> inDegree(n, 0);
+        for (int i = 0; i < n; i++) {
+            for (auto it : graph[i]) {
+                rev[it].push_back(i);
+                inDegree[i]++;
+            }
+        }
+
+        queue<int> q;
+        for (int i = 0; i < n; i++) {
+            if (inDegree[i] == 0) {
+                q.push(i);
+            }
+        }
+
+        vector<int> ans;
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+            for (auto it : rev[node]) {
+                inDegree[it]--;
+                if (inDegree[it] == 0)
+                    q.push(it);
+            }
+        }
+
+        sort(ans.begin(), ans.end());
+        return ans;
+
+
+
+22/06
+Shortest path in undirected graph
+TC: O(V+2E)
+
+int n = adj.size();
+        vector<int> dist(n,1e9);
+        dist[src]=0;
+        queue<int> q;
+        q.push(src);
+        
+        
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            for(auto it: adj[node]) {
+                if(dist[node] + 1 < dist[it]) {
+                    dist[it] = dist[node]+1;
+                    q.push(it);
+                }
+            }
+        }
+        
+        vector<int> ans(n,-1);
+        for(int i=0;i<n;i++) {
+            if(dist[i]!=1e9) {
+                ans[i] = dist[i];
+            }
+        }
+        
+        return ans;
+
+
+
+
+
+Shortest path in DAG
+TC:O(V+E)
+SC:O(V+E)
+
+void dfs(int node, vector<int> &visited, vector<pair<int,int>> adj[], stack<int> &st) {
+        visited[node]=1;
+        
+        for(auto it: adj[node]) {
+            int v = it.first;
+            if(!visited[v]) {
+                dfs(v,visited,adj,st);
+            }
+        }
+        st.push(node);
+    }
+    vector<int> shortestPath(int V, int E, vector<vector<int>>& edges) {
+        // code here
+                
+        vector<pair<int,int>> adj[V];
+        for(auto &e: edges) {
+            adj[e[0]].push_back({e[1],e[2]});
+        }
+        
+        vector<int> visited(V);
+        stack<int> st;
+        
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                dfs(i,visited,adj,st);
+            }
+        }
+        
+        vector<int> dist(V,1e9);
+        
+        dist[0]=0;
+        while(!st.empty()) {
+            int node = st.top();
+            st.pop();
+            
+            for(it: adj[node]) {
+                int v = it.first;
+                int weight = it.second;
+                if(dist[node]+ weight < dist[it.first]) {
+                    dist[it.first] = dist[node]+weight; 
+                }
+            }
+        }
+        
+        vector<int> ans(V,-1);
+        for(int i=0;i<V;i++) {
+            if(dist[i]!=1e9) {
+                ans[i] = dist[i];
+            }
+        }
+    
+        return ans;
+
+    }
+
+
+
+Dijkstra's Algorithm (shortest path) (only works for positive weight)
+
+using priority queue (we also can use set)
+TC: O(ElogV)
+
+vector<pair<int,int>> adj[V];
+        for(auto &e:edges) {
+            adj[e[0]].push_back({e[1],e[2]});
+        }
+        
+        vector<int> dist(V, 1e9);
+        
+        priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+        
+        dist[src]=0;
+        pq.push({0,src});
+        
+        while(!pq.empty()) {
+            int d = pq.top().first;
+            int node = pq.top().second;
+            
+            pq.pop();
+            
+            for(auto it: adj[node]) {
+                int weight = it.second;
+                int adjNode = it.first;
+                
+                if(d + weight < dist[adjNode]) {
+                    dist[adjNode] = d+weight;
+                    pq.push({dist[adjNode],adjNode});
+                }
+            }
+        }
+        
+        // vector<int> ans;
+        return dist;
+
+
+
+
+using set
+vector<pair<int,int>> adj[V];
+        for(auto &e:edges) {
+            adj[e[0]].push_back({e[1],e[2]});
+        }
+        
+        vector<int> dist(V, 1e9);
+        
+        set<pair<int,int>> st;
+        dist[src]=0;
+        st.insert({0,src});
+        
+        while(!st.empty()) {
+            auto it = *(st.begin());
+            int d = it.first;
+            int node = it.second;
+            
+            st.erase(it);
+            
+            for(auto it: adj[node]) {
+                int weight = it.second;
+                int adjNode = it.first;
+                
+                if(d + weight < dist[adjNode]) {
+                    if(dist[adjNode]!= 1e9) {
+                        st.erase({dist[adjNode], adjNode});
+                    }
+                    dist[adjNode] = d+weight;
+                    st.insert({dist[adjNode],adjNode});
+                }
+            }
+        }
+        
+        // vector<int> ans;
+        return dist;
+
+
+
+Shortest path in weighted undirected graph(using dijkstra):
+
+vector<vector<pair<int,int>>> adj(n+1);
+        for(auto &it:edges) {
+            adj[it[0]].push_back({it[1],it[2]});
+            adj[it[1]].push_back({it[0],it[2]});
+        }
+        
+        priority_queue<pair<int,int>,
+            vector<pair<int,int>>, greater<pair<int,int>>> pq;
+            
+        vector<int> dist(n+1,1e9);
+        vector<int> parent(n+1);
+        dist[1]=0;
+        for(int i=1;i<=n;i++) {
+            parent[i]=i;
+        }
+        
+        pq.push({0,1});
+        
+        while(!pq.empty()) {
+            auto it = pq.top();
+            int node = it.second;
+            int d = it.first;
+            pq.pop();
+            
+            for(auto &itr: adj[node]) {
+                int adjNode = itr.first;
+                int weight = itr.second;
+                
+                if(d+weight < dist[adjNode]) {
+                    dist[adjNode] = d+weight;
+                    pq.push({d+weight, adjNode});
+                    parent[adjNode]=node;
+                }
+            }
+        }
+        if(dist[n]==1e9) return {-1};
+        vector<int> ans;
+        int node = n;
+        while(parent[node]!=node) {
+            ans.push_back(node);
+            node=parent[node];
+        }
+        ans.push_back(1);
+        ans.push_back(dist[n]);
+        reverse(ans.begin(),ans.end());
+        return ans;
+        
+
+
+
+
+Path with minimum effort
+TC: N*M * log(N*M)
+SC: N*M
+
+
+
+priority_queue<pair<int, pair<int, int>>,
+                       vector<pair<int, pair<int, int>>>,
+                       greater<pair<int, pair<int, int>>>>
+            pq;
+
+        int n = heights.size();
+        int m = heights[0].size();
+
+        vector<vector<int>> dist(n, vector<int>(m, 1e9));
+        dist[0][0] = 0;
+        pq.push({0, {0, 0}});
+
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+
+        while (!pq.empty()) {
+            auto it = pq.top();
+            pq.pop();
+
+            int diff = it.first;
+            int row = it.second.first;
+            int col = it.second.second;
+
+            if (row == n - 1 && col == m - 1)
+                return diff;
+
+            for (int i = 0; i < 4; i++) {
+                int newRow = row + x[i];
+                int newCol = col + y[i];
+
+                if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m) {
+                    int newEffort = max(diff, abs(heights[row][col] - heights[newRow][newCol]));
+                    if (newEffort < dist[newRow][newCol]) {
+                        dist[newRow][newCol] = newEffort;
+                        pq.push({newEffort, {newRow, newCol}});
+                    }
+                }
+            }
+        }
+        return 0;
+
+
+
+
+
+Cheapest flight within k stops
+TC:O(E)
+
+vector<pair<int, int>> adj[n];
+        for (auto& e : flights) {
+            adj[e[0]].push_back({e[1], e[2]});
+        }
+
+        queue<pair<int, pair<int, int>>> q;
+        q.push({0, {src, 0}});
+
+        vector<int> dist(n, 1e9);
+        dist[src] = 0;
+
+        while (!q.empty()) {
+            auto it = q.front();
+            q.pop();
+
+            int stops = it.first;
+            int node = it.second.first;
+            int d = it.second.second;
+
+            if (stops > k)
+                continue;
+            for (auto itr : adj[node]) {
+                int adjNode = itr.first;
+                int weight = itr.second;
+
+                if (d + weight < dist[adjNode] && stops <= k) {
+                    dist[adjNode] = d + weight;
+                    q.push({stops + 1, {adjNode, d + weight}});
+                }
+            }
+        }
+
+        if (dist[dst] == 1e9)
+            return -1;
+
+        return dist[dst];
+
+
+
+
+
+Number of ways to arrive at destination
+
+vector<pair<int, int>> adj[n];
+        for (auto &it : roads) {
+            adj[it[0]].push_back({it[1], it[2]});
+            adj[it[1]].push_back({it[0], it[2]});
+        }
+
+        priority_queue<pair<long long, int>, vector<pair<long long, int>>,
+                       greater<pair<long long, int>>>
+            pq;
+
+        vector<long long> dist(n, LONG_MAX);
+        vector<int> ways(n, 0);
+        ways[0] = 1;
+        dist[0] = 0;
+
+        pq.push({0, 0});
+        int mod = (int)(1e9 + 7);
+
+        while (!pq.empty()) {
+            auto it = pq.top();
+            auto node = it.second;
+            auto d = it.first;
+            pq.pop();
+
+            for (auto itr : adj[node]) {
+                auto adjNode = itr.first;
+                auto weight = itr.second;
+
+                if (d + weight < dist[adjNode]) {
+                    dist[adjNode] = d + weight;
+                    pq.push({d + weight, adjNode});
+                    ways[adjNode] = ways[node];
+                } else if (d + weight == dist[adjNode]) {
+                    ways[adjNode] = (ways[adjNode] + ways[node])%mod;
+                }
+            }
+        }
+        return ways[n - 1] % mod;
+
+
+Minimum multiplication to reach end
+if(start==end) return 0;
+        queue<pair<int,int>> q;
+        q.push({start,0});
+        vector<int> dist(100000, 1e9);
+        dist[start]=0;
+        int mod = 100000;
+        
+        while(!q.empty()) {
+            int node = q.front().first;
+            int steps = q.front().second;
+            q.pop();
+            
+            for(auto it: arr) {
+                int num = (it*node)%mod;
+                if(steps + 1 < dist[num]) {
+                    dist[num] = steps+1;
+                    if(num==end) return steps+1;
+                    
+                    q.push({num,steps+1});
+                }
+            }
+        }
+        return -1;
+
+
+
+
+BellmanFord Algorithm(also work for negative values) (only directed graph)
+TC:O(V*E)
+
+vector<int> dist(V,1e8);
+        dist[src]=0;
+        for(int i=0;i<V-1;i++) {
+            for(auto it:edges) {
+                int u=it[0];
+                int v=it[1];
+                int weight = it[2];
+                
+                if(dist[u]!=1e8 && dist[u]+weight<dist[v]) {
+                    dist[v] = (dist[u]+weight);
+                }
+            }
+        }
+        
+        //for checking negative cycle
+        for(auto it:edges) {
+            int u=it[0];
+            int v=it[1];
+            int weight = it[2];
+                
+            if(dist[u]!=1e8 && dist[u]+weight<dist[v]) {
+                return {-1};
+            }
+        }
+        
+        return dist;
+
+
+
+Floyd warshal algorithm(multisource shortest path)
+TC:O(N^3)
+
+int n = dist.size();
+        for(int i=0;i<n;i++) {
+            for(int j=0;j<n;j++) {
+                if(i==j) dist[i][j]=0;
+            }
+        }
+        for(int k=0;k<n;k++) {
+            for(int i=0;i<n;i++) {
+                for(int j=0;j<n;j++) {
+                    if(dist[i][k] != 1e8 && dist[k][j] != 1e8) {
+                        dist[i][j] = min(dist[i][j], dist[i][k]+dist[k][j]);
+                    }
+                }
+            }
+        }
+
+
+
+
+Find the City With the Smallest Number of Neighbors at a Threshold Distance
+using floyd warshall (TODO: do with dijkstra)
+vector<vector<long long>> dist(n, vector<long long>(n, LONG_MAX));
+
+        for (auto it : edges) {
+            dist[it[0]][it[1]] = it[2];
+            dist[it[1]][it[0]] = it[2];
+        }
+
+        for (int i = 0; i < n; i++)
+            dist[i][i] = 0;
+
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (dist[i][k] != LONG_MAX && dist[k][j] != LONG_MAX) {
+                        dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+                    }
+                }
+            }
+        }
+
+        int cityCount = n+1;
+        int city = -1;
+        for (int i = 0; i < n; i++) {
+            int count = 0;
+            for (int j = 0; j < n; j++) {
+                if (dist[i][j] <= distanceThreshold) {
+                    count++;
+                }
+            }
+
+            if (count <= cityCount) {
+                cityCount = count;
+                city = i;
+            }
+        }
+        return city;
+
+
+
+
+23/06
+Minimum spanning tree
+
+
+prim's algorithm
+TC: O(ElogE)
+priority_queue<pair<int,int>,vector<pair<int,int>>, 
+            greater<pair<int,int>>> pq;
+            
+        vector<int> visited(V,0);
+        
+        pq.push({0,0});
+        int sum=0;
+        while(!pq.empty()) {
+            auto it = pq.top();
+            int node = it.second;
+            int d = it.first;
+            pq.pop();
+            
+            if(visited[node]==1) continue;
+            visited[node]=1;
+            sum+=d;
+            
+            for(auto it: adj[node]) {
+                int adjNode = it[0];
+                int weight = it[1];
+                if(!visited[adjNode]) {
+                    pq.push({weight,adjNode});
+                }
+            }
+        }
+        return sum;
+
+
+
+Disjoint set
+why connect smallet to larger? 
+- tree height will not increase
+
+(i) rank
+(ii) size
+
+int find(int par[], int x) {
+    // add code here
+    if(x==par[x]) {
+        return x;
+    }
+    return par[x] = find(par,par[x]);
+}
+
+void unionSet(int par[], int x, int z) {
+    // add code here.
+    int ux = find(par, x);
+    int uz = find(par, z);
+    
+    if(ux==uz) return;
+    par[ux] = uz;
+}
+
+
+
+
+kruskal's algorithm
+
+class DisJointSet {
+    vector<int> size,parent;
+public:
+    DisJointSet(int n) {
+        size.resize(n+1);
+        parent.resize(n+1);
+        for(int i=0;i<=n;i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+    }
+    
+    int findUParent(int node) {
+        if(node==parent[node]) {
+            return node;
+        }
+        
+        return parent[node]=findUParent(parent[node]);
+    }
+    
+    void unionBySize(int u, int v) {
+        int up = findUParent(u);
+        int vp = findUParent(v);
+        
+        if(up==vp) return;
+        
+        if(size[up]<size[vp]) {
+            parent[up] = vp;
+            size[vp]+=size[up];
+        }
+        else {
+            parent[vp] = up;
+            size[up]+=size[vp];
+        }
+    }
+};
+
+class Solution {
+  public:
+    // Function to find sum of weights of edges of the Minimum Spanning Tree.
+    int spanningTree(int V, vector<vector<int>> adj[]) {
+        // code here
+        vector<pair<int,pair<int,int>>> edges;
+        for(int i=0;i<V;i++) {
+            for(auto it: adj[i]) {
+                int adjNode = it[0];
+                int weight = it[1];
+                int node = i;
+                 
+                edges.push_back({weight,{node, adjNode}});
+            }
+        }
+        
+        DisJointSet dis(V);
+        sort(edges.begin(),edges.end());
+        int sum=0;
+        for(auto it:edges) {
+            int weight = it.first;
+            int u = it.second.first;
+            int v = it.second.second;
+            
+            if(dis.findUParent(u) != dis.findUParent(v)) {
+                sum+=weight;
+                dis.unionBySize(u,v);
+            }
+        }
+        return sum;
+    }
+};
+
+
+
+24/06
+
+Number of operations to make component connected
+
+class DisJointSet {
+    vector<int> size,parent;
+public:
+    DisJointSet(int n) {
+        size.resize(n+1);
+        parent.resize(n+1);
+        for(int i=0;i<=n;i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+    }
+    
+    int findUParent(int node) {
+        if(node==parent[node]) {
+            return node;
+        }
+        
+        return parent[node]=findUParent(parent[node]);
+    }
+    
+    void unionBySize(int u, int v) {
+        int up = findUParent(u);
+        int vp = findUParent(v);
+        
+        if(up==vp) return;
+        
+        if(size[up]<size[vp]) {
+            parent[up] = vp;
+            size[vp]+=size[up];
+        }
+        else {
+            parent[vp] = up;
+            size[up]+=size[vp];
+        }
+    }
+};
+
+class Solution {
+public:
+    int makeConnected(int n, vector<vector<int>>& connections) {
+        DisJointSet ds(n);
+        int count = 0;
+        for(auto it: connections) {
+            int u = it[0];
+            int v = it[1];
+            
+            if(ds.findUParent(u) == ds.findUParent(v)) {
+                count++;
+            }
+            else {
+                ds.unionBySize(u,v);
+            }
+        }
+        int comp = 0;
+        for(int i=0;i<n;i++) {
+            if(ds.findUParent(i)==i) {
+                comp++;
+            }
+        }
+        
+        if(count>=comp-1) return comp-1;
+        return -1;
+    }
+};
+
+
+MOst stones removed
+int maxRow=0;
+        int maxCol=0;
+        for(auto it:stones) {
+            maxRow = max(maxRow, it[0]);
+            maxCol = max(maxCol, it[1]);
+        }
+        
+        DisJointSet ds(maxRow+maxCol+1);
+        unordered_map<int,int> stoneNodes; 
+        for(auto it:stones) {
+            int row = it[0];
+            int col = it[1] + maxRow + 1;
+            ds.unionBySize(row,col);
+            stoneNodes[row]+=1;
+            stoneNodes[col]+=1;
+        }
+        
+        int count=0;
+        for(auto x:stoneNodes) {
+            if(ds.findUParent(x.first)==x.first) {
+                count++;
+            }
+        }
+        
+        return n-count;
+
+
+
+
+Merging details
+
+int n = accounts.size();
+        DisJointSet ds(n);
+        unordered_map<string, int> mp;
+        for (int i = 0; i < n; i++) {
+            for (int j = 1; j < accounts[i].size(); j++) {
+                string mail = accounts[i][j];
+                if (mp.find(mail) == mp.end()) {
+                    mp[mail] = i;
+                } else {
+                    ds.unionBySize(i, mp[mail]);
+                }
+            }
+        }
+
+        vector<string> mergemails[n];
+        for (auto x : mp) {
+            string mail = x.first;
+            int node = ds.findUParent(x.second);
+            mergemails[node].push_back(mail);
+        }
+
+        vector<vector<string>> ans;
+
+        for (int i = 0; i < n; i++) {
+            if (mergemails[i].size() == 0)
+                continue;
+            sort(mergemails[i].begin(), mergemails[i].end());
+            vector<string> arr;
+            arr.push_back(accounts[i][0]);
+            for (auto x : mergemails[i]) {
+                arr.push_back(x);
+            }
+            ans.push_back(arr);
+        }
+        return ans;
+
+
+
+25/06
+Making a large island(Maximum connected group)
+TC:O(N^2)
+
+bool isValid(int r, int c, int n) {
+        return r >= 0 && r < n && c >= 0 && c < n;
+    }
+    int largestIsland(vector<vector<int>>& grid) {
+        // code here
+        int dx[] = {-1, 0, 1, 0};
+        int dy[] = {0, -1, 0, 1};
+        int n = grid.size();
+        DisJointSet ds(n * n);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == 0)
+                    continue;
+                for (int k = 0; k < 4; k++) {
+                    int newRow = i + dx[k];
+                    int newCol = j + dy[k];
+                    if (isValid(newRow, newCol, n) &&
+                        grid[newRow][newCol] == 1) {
+                        int node = n * i + j;
+                        int adjNode = n * newRow + newCol;
+                        ds.unionBySize(node, adjNode);
+                    }
+                }
+            }
+        }
+
+        int ans = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == 1)
+                    continue;
+                set<int> comp;
+                for (int k = 0; k < 4; k++) {
+                    int newRow = i + dx[k];
+                    int newCol = j + dy[k];
+                    if (isValid(newRow, newCol, n)) {
+                        if (grid[newRow][newCol] == 1) {
+                            comp.insert(ds.findUParent(newRow * n + newCol));
+                        }
+                    }
+                }
+
+                int totalComp = 0;
+                for (auto x : comp) {
+                    totalComp += ds.size[x];
+                }
+                ans = max(ans, totalComp + 1);
+            }
+        }
+
+        for (int i = 0; i < n * n; i++) {
+            ans = max(ans, ds.size[ds.findUParent(i)]);
+        }
+        return ans;
+    }
+
+
+
+27/06
+Bridges in graph (tarzan's algorithm)
+TC: O(V+2E)
+SC: O(V+2E) + O(3N)
+
+class Solution {
+private:
+    int timer = 0;
+    vector<vector<int>> ans;
+    void dfs(int node, int parent, vector<int>& visited, vector<int>& tin,
+             vector<int>& low, vector<int> adj[]) {
+        visited[node] = 1;
+        tin[node] = low[node] = timer;
+        timer++;
+
+        for (auto it : adj[node]) {
+            if (it == parent)
+                continue;
+            if (visited[it] == 0) {
+                dfs(it, node, visited, tin, low, adj);
+                low[node] = min(low[node], low[it]);
+                if (low[it] > tin[node]) {
+                    ans.push_back({it, node});
+                }
+            } else {
+                low[node] = min(low[node], low[it]);
+            }
+        }
+    }
+
+public:
+    vector<vector<int>> criticalConnections(int n,
+                                            vector<vector<int>>& connections) {
+        vector<int> adj[n];
+        for (auto e : connections) {
+            adj[e[0]].push_back(e[1]);
+            adj[e[1]].push_back(e[0]);
+        }
+        vector<int> visited(n, 0);
+        vector<int> tin(n);
+        vector<int> low(n);
+        dfs(0, -1, visited, tin, low, adj);
+        return ans;
+    }
+};
+
+
+
+
+Articulation point
+// User function Template for C++
+
+class Solution {
+  private:
+    int timer=0;
+    void dfs(int node, int parent, vector<int> &visited, vector<int> adj[], vector<int> &tin, vector<int> &low,vector<int> &mark) {
+        visited[node]=1;
+        tin[node]=low[node]=timer;
+        timer++;
+        int child=0;
+        for(auto it: adj[node]) {
+            if(it==parent) continue;
+            if(visited[it] ==0 ){
+                dfs(it,node,visited,adj,tin,low,mark);
+                low[node]=min(low[node],low[it]);
+                if(low[it]>=tin[node] && parent!=-1) {
+                    mark[node]=1;
+                }
+                child++;
+            }
+            else {
+                low[node]=min(low[node], tin[it]);
+            }
+            if(child>1 && parent==-1) {
+                mark[node]=1;
+            }
+        }
+    }
+  public:
+    vector<int> articulationPoints(int V, vector<int> adj[]) {
+        // Code here
+        vector<int> visited(V,0);
+        vector<int> tin(V);
+        vector<int> low(V);
+        vector<int> mark(V,0);
+        
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                dfs(i,-1,visited,adj,tin,low,mark);
+            }
+        }
+        
+        vector<int> ans;
+        for(int i=0;i<V;i++) {
+            if(mark[i]==1) {
+                ans.push_back(i);
+            }
+        }
+        if(ans.size()==0) return {-1};
+        return ans;
+    }
+};
+
+
+
+28/06
+
+Strongly connected components(directed graph-kosaraju algorithm)
+step1: sort all the edges accor. to finishing time.
+step2: reverse the graph
+step3: Do a DFS
+
+TC:O(V+E)
+
+//Position this line where user code will be pasted.
+class Solution {
+  private:
+    void dfs(int node, vector<int> &visited, vector<vector<int>> &adj, stack<int> &st) {
+        visited[node]=1;
+        for(auto it: adj[node]) {
+            if(!visited[it]) {
+                dfs(it,visited,adj,st);
+            }
+        } 
+        st.push(node);
+    }
+    void dfs2(int node, vector<int> &visited, vector<vector<int>> &adj) {
+        visited[node]=1;
+        for(auto it: adj[node]) {
+            if(!visited[it]) {
+                dfs2(it,visited,adj);
+            }
+        }
+    }
+  public:
+    int kosaraju(vector<vector<int>> &adj) {
+        // code here
+        int n = adj.size();
+        vector<int> visited(n,0);
+        stack<int> st;
+        for(int i=0;i<n;i++) {
+            if(!visited[i]) {
+                dfs(i,visited,adj, st);
+            }
+        }
+        
+        vector<vector<int>> radj(n);
+        for(int i=0;i<n;i++) {
+            for(int it: adj[i]) {
+                radj[it].push_back(i);
+            }
+        }
+        
+        int ans=0;
+        fill(visited.begin(), visited.end(), 0);
+        while(!st.empty()) {
+            int node = st.top();
+            st.pop();
+            if(!visited[node]) {
+                ans++;
+                dfs2(node, visited,radj);
+            }
+        }
+        return ans;
+    }
+};
+
+
+12/07
+Number of conected components
+TC: O(V+E)
+
+
+class Solution {
+  public:
+    void dfs(int i, vector<vector<int>> &adj, vector<int> &temp, vector<int> &visited) {
+        visited[i] = true;
+        temp.push_back(i);
+        for(auto it: adj[i]) {
+            if(!visited[it]) {
+                dfs(it,adj,temp,visited);
+            }
+        }
+    }
+    vector<vector<int>> getComponents(int V, vector<vector<int>>& edges) {
+        // code here
+        vector<int> visited(V,0);
+        
+        vector<vector<int>> adj(V);
+        
+        for(auto it : edges){
+            adj[it[0]].push_back(it[1]);
+            adj[it[1]].push_back(it[0]);
+        }
+        
+        vector<vector<int>> ans;
+        for(int i=0;i<V;i++) {
+            if(!visited[i]) {
+                vector<int> temp;
+                dfs(i,adj,temp,visited);
+                ans.push_back(temp);
+            }
+        }
+        return ans;
+    }
+};
+
+
+
+
+12/07
+Number of islands
+
+class Solution {
+  public:
+    void dfs(int i, int j, vector<vector<int>> &visited, vector<vector<char>> &graph, int n, int m) {
+        visited[i][j]=true;
+
+        // for four direction
+        //int x[] = {-1, 0, 1, 0};
+        //int y[] = {0, 1, 0, -1};
+        //for (int ind = 0; ind < 4; ind++) {
+        //
+        //}
+        for(int row=-1;row<=1;row++) {
+            for(int col=-1;col<=1;col++) {
+                int nRow = i+row;
+                int nCol = j+col;
+                if(nRow>=0 && nCol>=0 && nRow<n && nCol<m && !visited[nRow][nCol] && graph[nRow][nCol]=='L') {
+                    dfs(nRow,nCol,visited,graph,n,m);
+                }
+            }
+        }
+    }
+    int countIslands(vector<vector<char>>& grid) {
+        // Code here
+        int n = grid.size();
+        int m = grid[0].size();
+        
+        vector<vector<int>> visited(n, vector<int>(m,0));
+        
+        int count=0;
+        for(int i=0;i<n;i++) {
+            for(int j=0;j<m;j++) {
+                if(!visited[i][j] && grid[i][j]=='L') {
+                    dfs(i,j,visited,grid, n, m);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+};
+
+
+
+
+shortest path in binary maze
+
+(i) four direction
+
+// User function Template for C++
+
+class Solution {
+  public:
+    int shortestPath(vector<vector<int>> &grid, pair<int, int> source,
+                     pair<int, int> destination) {
+        // code here
+        if(source.first==destination.first && source.second==destination.second) 
+            return 0;
+        int n = grid.size();
+        int m = grid[0].size();
+        queue<pair<int,pair<int,int>>> q;
+        
+        vector<vector<int>> dist(n, vector<int>(m,1e9));
+        dist[source.first][source.second] = 0;
+        
+        q.push({0,{source.first,source.second}});
+        
+        int x[] = {-1, 0, 1, 0};
+        int y[] = {0, 1, 0, -1};
+        
+        while(!q.empty()) {
+            auto it = q.front();
+            q.pop();
+            
+            int d = it.first;
+            int r = it.second.first;
+            int c = it.second.second;
+            
+            for(int i=0;i<4;i++) {
+                int nRow = r+x[i];
+                int nCol = c+y[i];
+                
+                if(nRow>=0 && nRow<n && nCol>=0 && nCol<m && grid[nRow][nCol]==1 &&
+                    d + 1 < dist[nRow][nCol]) {
+                    dist[nRow][nCol] = 1+d;
+                    if(nRow == destination.first && nCol == destination.second) {
+                        return 1+d;
+                    }
+                    q.push({1+d,{nRow,nCol}});
+                }
+            }
+        }
+        return -1;
+    }
+};
+
+
+
+(ii) Eight direction
+int n = grid.size();
+        if (grid[0][0] || grid[n - 1][n - 1])
+            return -1;
+        if (n == 1)
+            return 1;
+
+        queue<pair<int, pair<int, int>>> q;
+        vector<vector<int>> dist(n, vector<int>(n, 1e9));
+        dist[0][0] = 1;
+
+        q.push({1, {0, 0}});
+
+        while (!q.empty()) {
+            auto it = q.front();
+            q.pop();
+
+            int d = it.first;
+            int r = it.second.first;
+            int c = it.second.second;
+
+            for (int row = -1; row <= 1; row++) {
+                for (int col = -1; col <= 1; col++) {
+                    int nRow = r + row;
+                    int nCol = c + col;
+
+                    if (nRow >= 0 && nRow < n && nCol >= 0 && nCol < n &&
+                        grid[nRow][nCol] == 0 && d + 1 < dist[nRow][nCol]) {
+                        dist[nRow][nCol] = 1 + d;
+                        if (nRow == n - 1 && nCol == n - 1) {
+                            return 1 + d;
+                        }
+                        q.push({1 + d, {nRow, nCol}});
+                    }
+                }
+            }
+        }
+        return -1;
+
+
+
+
+M-colouring problem
+
+class Solution {
+  public:
+    bool isValid(int node, vector<int> &color, vector<vector<int>> &edges, int n, int col) {
+        for(int k=0;k<n;k++) {
+            if(k!=node && edges[k][node]==1 && color[k]==col) {
+                return false;
+            }
+        }
+        return true;
+    }
+    bool solve(int node, int n,vector<vector<int>> &edges, vector<int> &color,int m) {
+        if(node==n) {
+            return true;
+        }
+        for(int i=1;i<=m;i++) {
+            if(isValid(node, color, edges, n, i)) {
+                color[node]=i;
+                if(solve(node+1,n,edges,color,m)==true) return true;
+                color[node]=0;
+            }
+        }
+        return false;
+    }
+    bool graphColoring(int v, vector<vector<int>> &edges, int m) {
+        // code here
+        
+        vector<vector<int>> adj(v, vector<int>(v, 0));
+        int n = edges.size();
+        for(int i = 0 ; i < n; i++)
+        {
+            adj[edges[i][0]][edges[i][1]] = 1;
+            adj[edges[i][1]][edges[i][0]] = 1;
+        }
+        vector<int> color(v , 0);
+        return solve(0,v, adj, color,m);
+    }
+};
+
+
+
+
+Alien dictionary
+    string findOrder(vector<string> &words) {
+        // code here
+        int n = words.size();
+        
+        vector<int> used(26, 0);
+        for (auto word : words) {
+            for (auto ch : word) {
+                used[ch - 'a'] = 1;
+            }
+        }
+        
+        vector<int> adj[26];
+        for(int i=0;i<n-1;i++) {
+            string s1 = words[i];
+            string s2 = words[i+1];
+            
+            int sz = min(s1.size(),s2.size());
+            bool isPossible = false;
+            for(int k=0;k<sz;k++) {
+                if(s1[k]!=s2[k]) {
+                    adj[s1[k]-'a'].push_back(s2[k]-'a');
+                    isPossible=true;
+                    break;
+                }
+            }
+             if (!isPossible && s1.size() > s2.size()) {
+                return ""; 
+            }
+        }
+
+        //topological sort        
+        vector<int> inDegree(26,0);
+        
+        for(int i=0;i<26;i++) {
+            for(auto it: adj[i]) {
+                inDegree[it]++;
+            }
+        }
+        
+        queue<int> q;
+        for(int i=0;i<26;i++) {
+            if(inDegree[i]==0) {
+                q.push(i);
+            }
+        }
+        
+        vector<int> ans;
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+            
+            for(auto it: adj[node]) {
+                inDegree[it]--;
+                if(inDegree[it]==0) q.push(it);
+            }
+        }
+        
+        for (int i = 0; i < 26; i++) {
+            if (used[i] && inDegree[i] > 0) {
+                return "";  // Cycle detected
+            }
+        }
+        
+        
+        if (ans.size()==0) return ""; 
+        string str="";
+        for(auto x:ans) {
+            if(used[x]) {
+                str+=char(x+'a');
+            }
+        }
+        return str;
+        
+    }

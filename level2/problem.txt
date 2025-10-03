@@ -1,0 +1,62 @@
+leetcode
+- 22. Generate parenthesis
+- 17. Letter combinations of a phone number
+- 90. Subset II
+- 38. combination Sum
+- 39. combination Sum II
+- 131. Palindrom partioning
+- 70. climbing stairs
+- 139. word break
+- 1137. Nth Tribonacci number
+- 46. permutations.
+- 47. permutation II
+- 779. k-th symbol in grammer
+- 532. k-diff pairs in array
+- 50. pow(x,n)
+- 2007.Find original Array from Doubled Array
+
+
+codeforces
+- v.creating expressions 1
+- 961. B Lecture sleep
+- C. Letters
+- A. Row GCD 
+- 628.c. Bear and string distance
+- 230 B. T-primes
+- 1076.A Minimizing the string
+
+
+- cses.fi/1623 (Apple division)
+
+
+
+
+
+
+
+
+
+
+
+codeforces
+- 33/A
+- 620/C
+- 1714/D
+- 587/A
+- contest/1703/problem/G
+- 723/C
+- 474/D
+- E. Equation
+- 920 c.Swap adjacent elements
+- 1538.c Number of pairs
+- 1535 c. Unstable string
+- 1679/A
+- 1360/D. Buying showels
+
+
+
+cses
+- cses.fi/1093
+
+leetcode
+- 1314. Matrix block sum 

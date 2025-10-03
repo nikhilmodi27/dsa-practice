@@ -1,0 +1,87 @@
+214/A
+cses.fi/problemset/task/1904
+cses.fi/problemset/task/1083
+1475/A
+71/A
+734/A
+1030/A
+1/A
+271/A
+I. Welcome for you with conditions
+K. Max and Min
+L. The Brothers
+V. Comparison
+leetcode.com/69. sqrt(x)
+leetcode.com/35. Search insert position
+leetcode.com/ 268. Missing number
+leetcode.com/check-if-n-and-its-double-exist
+X. two intervals
+Z. Three numbers
+50/A
+leetcode.com/20. valid-parenthesis
+leetcode.com/k-th-largest-element-in-stream
+W. Mathematical Expression
+Y. The last 2 digits
+U. Float or int
+Z. Hard compare
+G. Even Hate God
+630/A
+758/A
+1374/A
+1269/A
+A. Split it.
+1428/C
+1633/C
+1374/B
+1335/C
+B. Count characters
+C. Sort the array
+D. The First Missing Number
+leetcode.com/next-greater-element-i
+leetcode.com/find-the-distance-value-between-two-arrays
+1549/A Gregor and cryptography
+leetcode.com/min-stack
+230/B
+Max sum of subarray of size K
+count distincts elements in evety window
+262795/C
+262795/D
+cses.fi/palindrome reorder
+1343/C
+1327/A
+797/A
+leetcode.com/724. Find pivot index
+leetcode.com/1588. Sum of All Odd Length Subarrays
+leetcode.com/238. product of array except itself
+leetcode.com/852. peak index in a Mountain array
+1675/B Mak It Increasing
+I. Interesting drink
+C. The Grades
+472/A
+1617/B
+leetcode.com/permutation-in-string
+
+
+
+
+
+
+
+
+1679/A
+1165/D
+1471/A
+1480/C
+17/A
+1277/B
+199/A
+1811/A
+1143/B
+1285/C
+550/C
+682/A A.Alyona and numbers
+1521/A
+1474/B
+cses.fi/problemset/task/1081
+sum of three values
+shortest subarray to be removed to make array sorted

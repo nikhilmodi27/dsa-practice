@@ -1,0 +1,2129 @@
+10/06/2025
+
+Greedy
+
+Assign cookies
+(i) Optimal
+- 
+sort(g.begin(), g.end());
+        sort(s.begin(), s.end());
+
+        int l = 0, r = 0;
+        int n = g.size();
+        int m = s.size();
+
+        while (l < m && r < n) {
+            if (g[r] <= s[l]) {
+                r++;
+            }
+            l++;
+        }
+
+        return r;
+
+
+Fractional Knapsack Algorithm
+(i) Optimal
+- Greedy
+
+static bool compare(vector<int>& a, vector<int>& b) {
+        double x = double(a[0]) /double(a[1]);
+        double y = double(b[0]) /double(b[1]);
+        
+        return x>y;
+    }
+    double fractionalKnapsack(vector<int>& val, vector<int>& wt, int capacity) {
+        // code here
+        vector<vector<int>> arr(val.size(), vector<int>(2));
+        for(int i=0;i<val.size();i++) {
+            arr[i][0] = val[i];
+            arr[i][1] = wt[i];
+        }
+        
+        sort(arr.begin(), arr.end(), compare);
+        double ans=0.0;
+        for(int i=0;i<arr.size();i++) {
+            if(arr[i][1] <= capacity) {
+                ans+= arr[i][0];
+                capacity-=arr[i][1];
+            }
+            else {
+                ans+= (double(arr[i][0])/double(arr[i][1]))*capacity;
+                break;
+            }
+        }
+        return ans;
+    }
+
+
+lemonade change
+(i) Optimal
+
+- 
+int five = 0, ten = 0;
+        for (int i = 0; i < bills.size(); i++) {
+            if (bills[i] == 5) {
+                five++;
+            } else if (bills[i] == 10) {
+                if (five) {
+                    five--;
+                    ten++;
+                } else {
+                    return false;
+                }
+            } else {
+                if (ten && five) {
+                    ten--;
+                    five--;
+                } else if (five >= 3) {
+                    five -= 3;
+                } else
+                    return false;
+            }
+        }
+        return true;
+
+
+11/06
+
+Jump game
+(i) Optimal
+- 
+int n = nums.size();
+        int ind = 0;
+        for (int i = 0; i < n; i++) {
+            if (i > ind) {
+                return false;
+            }
+            ind = max(ind, i + nums[i]);
+        }
+        return true;
+
+
+
+Jump game - II
+(i) Brute:
+- recursion: TC: O(N^N)
+
+(ii) Better:
+- recursion + dp : TC: O(N^2)
+
+(iii) Optimal
+-  TC: O(N)
+
+int n = nums.size();
+        int jumps = 0, l = 0, r = 0;
+        while (r < n-1) {
+            int longest = 0;
+            for (int i = l; i <= r; i++) {
+                longest = max(i + nums[i], longest);
+            }
+            l = r + 1;
+            r = longest;
+            jumps++;
+        }
+        return jumps;
+
+
+
+
+
+Valid parenthisis string
+(i) Brute
+- TC: O(3^N)
+SC: O(N)
+bool solve(string& s, int index, int count) {
+        if (count < 0)
+            return false;
+
+        if (index == s.size()) {
+            return count == 0;
+        }
+
+        if (s[index] == '(') {
+            return solve(s, index + 1, count + 1);
+        }
+        if (s[index] == ')') {
+            return solve(s, index + 1, count - 1);
+        }
+
+        return solve(s, index + 1, count + 1) ||
+               solve(s, index + 1, count - 1) || solve(s, index + 1, count);
+    }
+    bool checkValidString(string s) { return solve(s, 0, 0); }
+
+
+(ii) better
+- dp + recursion
+TC: O(N^2)
+SC: O(N^2)
+
+bool solve(string& s, int index, int count, vector<vector<int>>& dp) {
+        if (count < 0)
+            return false;
+
+        if (index == s.size()) {
+            return count == 0;
+        }
+
+        if (dp[index][count] != -1) {
+            return dp[index][count];
+        }
+
+        bool isValid = false;
+        if (s[index] == '(') {
+            isValid = solve(s, index + 1, count + 1, dp);
+        } else if (s[index] == ')') {
+            isValid = solve(s, index + 1, count - 1, dp);
+        } else {
+            isValid = solve(s, index + 1, count + 1, dp) ||
+                      solve(s, index + 1, count - 1, dp) ||
+                      solve(s, index + 1, count, dp);
+        }
+
+        dp[index][count] = isValid;
+        return isValid;
+    }
+    bool checkValidString(string s) {
+        vector<vector<int>> dp(s.size(), vector<int>(s.size(), -1));
+
+        return solve(s, 0, 0, dp);
+    }
+
+
+(iii) Optimal
+- TC: O(N)
+
+int mn = 0, mx = 0;
+        for (int i = 0; i < s.size(); i++) {
+            if (s[i] == '(') {
+                mn++;
+                mx++;
+            } else if (s[i] == ')') {
+                mn--;
+                mx--;
+            } else {
+                mn--;
+                mx++;
+            }
+            if (mn < 0)
+                mn = 0;
+            if (mx < 0)
+                return false;
+        }
+
+        return mn == 0;
+
+
+
+
+Insert Intervals
+(i) Optimal
+- TC: O(N)
+  SC: O(N)
+vector<vector<int>> ans;
+        int i = 0;
+        int n = intervals.size();
+        while (i < n && intervals[i][1] < newInterval[0]) {
+            ans.push_back(intervals[i]);
+            i++;
+        }
+        while (i < n && intervals[i][0] <= newInterval[1]) {
+            newInterval[0] = min(newInterval[0], intervals[i][0]);
+            newInterval[1] = max(newInterval[1], intervals[i][1]);
+            i++;
+        }
+        ans.push_back(newInterval);
+
+        while (i < n) {
+            ans.push_back(intervals[i]);
+            i++;
+        }
+        return ans;
+
+
+
+Non overlapping Intervals
+(i) Optimal
+	- 
+static bool comp(vector<int>& a, vector<int>& b) { return a[1] < b[1]; }
+
+    int eraseOverlapIntervals(vector<vector<int>>& intervals) {
+        sort(intervals.begin(), intervals.end(), comp);
+
+        int count = 0;
+        int last = intervals[0][1];
+        int n = intervals.size();
+        for (int i = 1; i < n; i++) {
+            if (intervals[i][0] >= last) {
+                last = intervals[i][1];
+            } else {
+                count++;
+            }
+        }
+        return count;
+    }
+
+
+Merge Intervals
+(i) Optimal
+-
+sort(intervals.begin(), intervals.end());
+        int n = intervals.size();
+        vector<vector<int>> ans;
+        for (int i = 0; i < n; i++) {
+            if (ans.empty() || ans.back()[1] < intervals[i][0]) {
+                ans.push_back(intervals[i]);
+            } else {
+                ans.back()[1] = max(ans.back()[1], intervals[i][1]);
+            }
+        }
+        return ans;
+
+
+N meetings in one room
+(i) Optimal
+	- O(2N) + O(NLogN)
+	SC: O(2N) + O(N)
+
+    struct data {
+        int start;
+        int end;
+    };
+    
+    static bool comp(data a,data b) {
+        return a.end < b.end;
+    }
+    
+    int maxMeetings(vector<int>& start, vector<int>& end) {
+        // Your code here
+        int n = start.size();
+        vector<data> arr(n);
+        for(int i=0;i<n;i++) {
+            arr[i].start = start[i];
+            arr[i].end = end[i];
+        }
+        
+        sort(arr.begin(), arr.end(), comp);
+        int count=1;
+        int last = arr[0].end;
+        for(int i=1;i<n;i++) {
+            if(arr[i].start > last) {
+                count++;
+                last = arr[i].end;
+            }
+        }
+        return count;
+    }
+
+
+12/06
+Candy
+(i) Brute
+- calculate for both left and right. then find max of it.
+TC: O(3N) SC:O(2N)
+
+
+(ii) Better
+- calculate for left, while calculating right, calculate max.
+	TC: O(2N) SC: O(N) 
+
+- int n = ratings.size();
+        vector<int> left(n);
+        left[0] = 1;
+        for (int i = 1; i < n; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                left[i] = left[i - 1] + 1;
+            } else {
+                left[i] = 1;
+            }
+        }
+
+        int sum = max(1, left[n - 1]);
+        int cur = 1, right = 1;
+        for (int i = n - 2; i >= 0; i--) {
+            if (ratings[i] > ratings[i + 1]) {
+                cur = right + 1;
+            } else {
+                cur = 1;
+            }
+            right = cur;
+            sum = sum + max(left[i], cur);
+        }
+        return sum;
+
+
+(iii) Optimal
+- slop intuition
+TC: O(N) 
+SC: O(1)
+
+- 
+int n = ratings.size();
+
+        int sum = 1, i = 1;
+        while (i < n) {
+            if (ratings[i] == ratings[i - 1]) {
+                sum++;
+                i++;
+                continue;
+            }
+            int peak = 1;
+            while (i < n && ratings[i] > ratings[i - 1]) {
+                peak++;
+                sum += peak;
+                i++;
+            }
+            int down = 1;
+            while (i < n && ratings[i] < ratings[i - 1]) {
+                sum += down;
+                down++;
+                i++;
+            }
+            if (down > peak) {
+                sum += down - peak;
+            }
+        }
+        return sum;
+
+
+
+
+13/06/2025
+Shortest job first
+(i) Optimal
+- 
+sort(bt.begin(),bt.end());
+        int n = bt.size();
+        int wtTime = 0;
+        int time=0;
+        for(int i=0;i<n;i++) {
+            wtTime += time;
+            time+=bt[i];
+        }
+        
+        return wtTime/n;
+
+
+
+Minimum Number of platform required at station
+(i)Optimal
+- TC: 2(NlogN + N)
+
+ sort(arr.begin(), arr.end());
+        sort(dep.begin(),dep.end());
+        
+        int i=0,j=0;
+        int count=0,ans=0;
+        while(i<n) {
+            if(arr[i]<=dep[j]) {
+                count++;
+                i++;
+            }
+            else {
+                count--;
+                j++;
+            }
+            ans=max(ans,count);
+        }
+        return ans;
+
+
+
+Job sequencing problem
+(i) Optimal
+- 
+
+struct Job {
+      int profit;
+      int deadline;
+    };
+    
+    static bool comp(Job &a, Job &b) {
+        return a.profit>b.profit;
+    }
+    vector<int> jobSequencing(vector<int> &deadline, vector<int> &profit) {
+        // code here
+        int n = deadline.size();
+        int ans=0;
+        int maxDeadline = INT_MIN;
+        vector<Job> job(n);
+        for(int i=0;i<n;i++) {
+            job[i].profit = profit[i];
+            job[i].deadline = deadline[i];
+            maxDeadline = max(maxDeadline,deadline[i]);
+        }
+        
+        sort(job.begin(),job.end(),comp);
+        
+        vector<int> hash(maxDeadline+1,-1);
+        int maxProfit = 0;
+        
+        for(auto x:job) {
+            for(int j=x.deadline;j>0;j--) {
+                if(hash[j]==-1) {
+                    hash[j]=1;
+                    ans++;
+                    maxProfit+=x.profit;
+                    break;
+                }
+            }
+        }
+        return {ans,maxProfit};
+
+
+
+Tree
+
+Binary tree: At most two children
+Anchestor: all the parent of node
+Full Binary tree: either 0 or 2 children
+Complete binary tree: (i)all levels are completly except last level (ii) last level has all nodes in left as possible.
+Perfect binary tree: all leaf nodes are at same level
+balanced binary tree: height of tree at max log(N)
+
+
+
+
+
+14/06/2025
+
+
+Binary tree representation in c++
+- 
+struct Node {
+	int data;
+	struct Node *left;
+	struct Node *right;
+
+	Node(int val) {
+		data=val;
+		left=right=null;
+	}
+}
+
+
+
+
+Traversal techniques
+DFS:
+(i) InOrder Travesal (left root right)
+(ii) Pre-order traversal(root left right)
+(iii) Post order traversal (left right root)
+
+
+BFS:
+level wise traverse
+
+
+
+
+PreOrder Traversal:
+TC: O(N)
+SC: O(N)
+
+recursive:
+vector<int> ans;
+    void preOrder(TreeNode* root) {
+        if (root == nullptr)
+            return;
+
+        ans.push_back(root->val);
+        preOrder(root->left);
+        preOrder(root->right);
+    }
+    vector<int> preorderTraversal(TreeNode* root) {
+        preOrder(root);
+        return ans;
+    }
+
+Iterative:
+if(root==nullptr) return ans;
+        stack<TreeNode*> st;
+        st.push(root);
+        while (!st.empty()) {
+            TreeNode* node = st.top();
+            st.pop();
+
+            ans.push_back(node->val);
+            if (node->right != nullptr)
+                st.push(node->right);
+            if (node->left != nullptr)
+                st.push(node->left);
+        }
+        return ans;
+
+
+
+
+
+InOrder Traversal:
+TC:O(N)
+SC:O(N)
+
+Recursive:
+vector<int> ans;
+    void InOrder(TreeNode* root) {
+        if (root == nullptr)
+            return;
+
+        InOrder(root->left);
+        ans.push_back(root->val);
+        InOrder(root->right);
+    }
+    vector<int> inorderTraversal(TreeNode* root) {
+        InOrder(root);
+        return ans;
+    }
+
+Iterative:
+if (root == nullptr)
+            return ans;
+
+        stack<TreeNode*> st;
+        TreeNode* node = root;
+
+        while (true) {
+            if (node != NULL) {
+                st.push(node);
+                node = node->left;
+            } else {
+                if (st.empty())
+                    break;
+                node = st.top();
+                st.pop();
+                ans.push_back(node->val);
+                node = node->right;
+            }
+        }
+        return ans;
+
+
+
+
+
+PostOrder Traversal:
+TC:O(N)
+SC:O(N)
+
+Recursive:
+vector<int> ans;
+    void postOrder(TreeNode* root) {
+        if (root == nullptr)
+            return;
+
+        postOrder(root->left);
+        postOrder(root->right);
+        ans.push_back(root->val);
+    }
+    vector<int> postorderTraversal(TreeNode* root) {
+        postOrder(root);
+        return ans;
+    }
+
+
+
+Iterative: (using two stack)
+
+if (root == nullptr)
+            return ans;
+        stack<TreeNode*> st1;
+        stack<TreeNode*> st2;
+
+        st1.push(root);
+        while (!st1.empty()) {
+            TreeNode* node = st1.top();
+            st1.pop();
+
+            if (node->left != nullptr)
+                st1.push(node->left);
+            if (node->right != nullptr)
+                st1.push(node->right);
+
+            st2.push(node);
+        }
+
+        while (!st2.empty()) {
+            ans.push_back(st2.top()->val);
+            st2.pop();
+        }
+        return ans;
+
+
+Iterative: (using one stack)
+
+
+
+
+Level Order Traversal
+- TC: O(N)
+SC:O(N)
+vector<vector<int>> ans;
+        if (root == nullptr)
+            return ans;
+
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+            int n = q.size();
+            vector<int> level;
+            for (int i = 0; i < n; i++) {
+                TreeNode* node = q.front();
+                q.pop();
+                if (node->left != nullptr)
+                    q.push(node->left);
+                if (node->right != nullptr)
+                    q.push(node->right);
+                level.push_back(node->val);
+            }
+            ans.push_back(level);
+        }
+        return ans;
+
+
+
+
+Height of binary tree(Maximum depth)
+TC: O(N)
+SC: O(H)
+
+int maxDepth(TreeNode* root) {
+        if (root == NULL)
+            return 0;
+
+        int l = maxDepth(root->left);
+        int r = maxDepth(root->right);
+        return 1 + max(l, r);
+    }
+
+
+
+Checked for balance binary tree
+(i) Brute:
+- TC: O(N^2)
+
+int maxDepth(TreeNode* root) {
+        if (root == NULL)
+            return 0;
+
+        int l = maxDepth(root->left);
+        int r = maxDepth(root->right);
+        return 1 + max(l, r);
+    }
+    bool isBalanced(TreeNode* root) {
+        if (root == nullptr)
+            return true;
+
+        int lh = maxDepth(root->left);
+        int rh = maxDepth(root->right);
+
+        if (abs(lh - rh) > 1)
+            return false;
+
+        bool left = isBalanced(root->left);
+        bool right = isBalanced(root->right);
+
+        if (!left || !right)
+            return false;
+        return true;
+    }
+
+
+
+
+(ii) Optimal
+TC:O(N)
+int height(TreeNode* root) {
+        if (root == NULL)
+            return 0;
+
+        int lh = height(root->left);
+        if (lh == -1)
+            return -1;
+        int rh = height(root->right);
+        if (rh == -1)
+            return -1;
+
+        if (abs(lh - rh) > 1)
+            return -1;
+        return 1 + max(lh, rh);
+    }
+
+bool isBalanced () {
+	
+return height(root) != -1;
+}
+
+
+
+Diameter of tree:
+(i) Brute
+	- find left height + right height then find max.
+	TC: O(N^2)
+
+(ii) Optimal
+- 
+TC: O(N)
+int height(TreeNode* root, int &diameter) {
+        if (root == NULL)
+            return 0;
+        int lh = height(root->left, diameter);
+        int rh = height(root->right, diameter);
+        diameter = max(diameter, lh + rh);
+        return 1 + max(lh, rh);
+    }
+
+    int diameterOfBinaryTree(TreeNode* root) {
+        int diameter = 0;
+        height(root, diameter);
+        return diameter;
+    }
+
+
+Maximum path sum
+(i) Optimal
+TC:O(N)
+int maxPath(TreeNode* root, int& ans) {
+        if (root == nullptr)
+            return 0;
+
+        int ls = max(0, maxPath(root->left, ans));
+        int rs = max(0, maxPath(root->right, ans));
+
+        ans = max(ans, root->val + ls + rs);
+        return root->val + max(ls, rs);
+    }
+    int maxPathSum(TreeNode* root) {
+        int ans = INT_MIN;
+        maxPath(root, ans);
+        return ans;
+    }
+
+
+Check if two trees are same or not
+TC: O(N)
+bool isSameTree(TreeNode* p, TreeNode* q) {
+        if (p == NULL || q == NULL)
+            return p == q;
+
+        return (p->val == q->val) && isSameTree(p->left, q->left) &&
+               isSameTree(p->right, q->right);
+    }
+
+
+
+Zig-zag traversal
+TC: O(N)
+SC: O(N)
+vector<vector<int>> ans;
+        if (root == NULL)
+            return ans;
+        queue<TreeNode*> q;
+        q.push(root);
+
+        bool isLeftToRight = true;
+
+        while (!q.empty()) {
+            int n = q.size();
+            vector<int> level(n);
+
+            for (int i = 0; i < n; i++) {
+                TreeNode* node = q.front();
+                q.pop();
+
+                int index = isLeftToRight ? i : (n - i - 1);
+
+                level[index] = node->val;
+                if (node->left != nullptr)
+                    q.push(node->left);
+                if (node->right != nullptr)
+                    q.push(node->right);
+            }
+
+            isLeftToRight = !isLeftToRight;
+            ans.push_back(level);
+        }
+        return ans; 
+
+
+Vertical order traversal (using level order traversal)
+TC:O(N)logN
+SC:O(N)
+map<int, map<int, multiset<int>>> nodes;
+        queue<pair<TreeNode*, pair<int, int>>> q;
+
+        q.push({root, {0, 0}});
+
+        while (!q.empty()) {
+            auto p = q.front();
+            q.pop();
+
+            TreeNode* node = p.first;
+            int x = p.second.first;
+            int y = p.second.second;
+            nodes[x][y].insert(node->val);
+
+            if (node->left != NULL) {
+                q.push({node->left, {x - 1, y + 1}});
+            }
+            if (node->right != NULL) {
+                q.push({node->right, {x + 1, y + 1}});
+            }
+        }
+
+        vector<vector<int>> ans;
+        for (auto x : nodes) {
+            vector<int> level;
+            for (auto y : x.second) {
+                level.insert(level.end(), y.second.begin(), y.second.end());
+            }
+            ans.push_back(level);
+        }
+        return ans;
+
+
+using Inorder:
+    map<int, map<int, multiset<int>>> mp;
+    void dfs(TreeNode* root, int x, int y) {
+
+        if (root == NULL)
+            return;
+
+        mp[x][y].insert(root->val);
+
+        dfs(root->left, x - 1, y + 1);
+
+        dfs(root->right, x + 1, y + 1);
+    }
+
+    vector<vector<int>> verticalTraversal(TreeNode* root) {
+		dfs(root, 0, 0);
+        vector<vector<int>> ans;
+        for (auto x : mp) {
+            vector<int> level;
+            for (auto y : x.second) {
+                level.insert(level.end(), y.second.begin(), y.second.end());
+            }
+            ans.push_back(level);
+        }
+        return ans;
+	}
+
+
+
+Top View of binary tree
+TC: O(N)
+SC: O(N)
+vector<int> ans;
+        if(root==NULL) return ans;
+        
+        map<int, int> mp;
+        
+        queue<pair<Node*, int>> q;
+        q.push({root,0});
+        
+        while(!q.empty()) {
+            auto p = q.front();
+            q.pop();
+            
+            Node *node = p.first;
+            int line = p.second;
+            
+            if(mp.find(line) == mp.end()) mp[line] = node->data;
+            
+            if(node->left != NULL) {
+                q.push({node->left,line-1});
+            }
+            if(node->right != NULL) {
+                q.push({node->right, line+1});
+            }
+        }
+        
+        for(auto x:mp) {
+            ans.push_back(x.second);
+        }
+        return ans;
+
+
+bottom view of binary tree
+TC: O(N) 
+SC: O(N)
+vector<int> ans;
+        if(root == NULL) return ans;
+        
+        queue<pair<Node*,int>> q;
+        map<int,int> mp;
+        
+        q.push({root,0});
+        
+        while(!q.empty()) {
+            auto p = q.front();
+            q.pop();
+            
+            Node* node = p.first;
+            int line = p.second;
+            
+            mp[line] = node->data;
+            
+            if(node->left != NULL) {
+                q.push({node->left, line-1});
+            }
+            if(node->right!=NULL) {
+                q.push({node->right, line+1});
+            }
+        }
+        
+        for(auto x: mp) {
+            ans.push_back(x.second);
+        }
+        return ans;
+
+
+Right view of binary tree
+
+using recursive traversal
+vector<int> ans;
+    void dfs(TreeNode* node, int level) {
+        if (node == NULL)
+            return;
+        if (level == ans.size())
+            ans.push_back(node->val);
+
+        dfs(node->right, level + 1);
+        dfs(node->left, level + 1);
+    }
+    vector<int> rightSideView(TreeNode* root) {
+        dfs(root, 0);
+        return ans;
+    }
+
+
+
+Symmetric tree
+TC:O(N)
+SC:O(N)
+bool isSame(TreeNode* left, TreeNode* right) {
+        if (left == NULL || right == NULL) {
+            return left == right;
+        }
+
+        if (left->val != right->val)
+            return false;
+
+        return isSame(left->left, right->right) &&
+               isSame(left->right, right->left);
+    }
+    bool isSymmetric(TreeNode* root) {
+        return root == NULL || isSame(root->left, root->right);
+    }
+
+
+
+Lowest common ancestor
+TC:O(N)
+SC:O(N)
+
+TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        if (root == NULL || root == p || root == q)
+            return root;
+
+        TreeNode* left = lowestCommonAncestor(root->left, p, q);
+        TreeNode* right = lowestCommonAncestor(root->right, p, q);
+
+        if (left == NULL) {
+            return right;
+        } else if (right == NULL) {
+            return left;
+        } else {
+            return root;
+        }
+    }
+
+
+
+15/06
+Maximum width of binary tree
+
+int ans = 0;
+        if (root == NULL)
+            return 0;
+
+        queue<pair<TreeNode*, int>> q;
+        q.push({root, 0});
+
+        while (!q.empty()) {
+            int size = q.size();
+            int levelmin = q.front().second;
+            int first, last;
+            for (int i = 0; i < size; i++) {
+                int curr = q.front().second - levelmin;
+
+                TreeNode* node = q.front().first;
+                q.pop();
+                if (i == 0)
+                    first = curr;
+                if (i == size - 1)
+                    last = curr;
+
+                if (node->left != NULL) {
+                    q.push({node->left, (long long)curr * 2 + 1});
+                }
+                if (node->right != NULL) {
+                    q.push({node->right, (long long)curr * 2 + 2});
+                }
+            }
+            ans = max(ans, last - first + 1);
+        }
+        return ans;
+
+
+
+
+
+Print all the nodes at a distance of k
+
+void markParent(TreeNode* root, TreeNode* target,
+                    unordered_map<TreeNode*, TreeNode*>& parent) {
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+            TreeNode* node = q.front();
+            q.pop();
+
+            if (node->left != NULL) {
+                parent[node->left] = node;
+                q.push(node->left);
+            }
+            if (node->right != NULL) {
+                parent[node->right] = node;
+                q.push(node->right);
+            }
+        }
+    }
+    vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
+        unordered_map<TreeNode*, TreeNode*> parent;
+        markParent(root, target, parent);
+
+        unordered_map<TreeNode*, bool> visited;
+
+        queue<TreeNode*> q;
+        q.push(target);
+
+        visited[target] = true;
+        int currLevel = 0;
+        while (!q.empty()) {
+            int n = q.size();
+            if (currLevel++ == k)
+                break;
+            for (int i = 0; i < n; i++) {
+                TreeNode* node = q.front();
+                q.pop();
+
+                if (node->left && !visited[node->left]) {
+                    q.push(node->left);
+                    visited[node->left] = true;
+                }
+                if (node->right && !visited[node->right]) {
+                    q.push(node->right);
+                    visited[node->right] = true;
+                }
+                if (parent[node] && !visited[parent[node]]) {
+                    q.push(parent[node]);
+                    visited[parent[node]] = true;
+                }
+            }
+        }
+        vector<int> ans;
+        while (!q.empty()) {
+            TreeNode* node = q.front();
+            q.pop();
+            ans.push_back(node->val);
+        }
+        return ans;
+    }
+
+
+Minimum time to burn the binary tree from node
+
+int findMaxDistance(Node * target, map<Node*, Node*>& parent) {
+        map<Node*, bool> visited;
+        queue<Node*> q;
+        q.push(target);
+        
+        visited[target] = true;
+        int ans = 0;
+        while(!q.empty()) {
+            int n = q.size();
+            int isValid = 0;
+            for(int i=0;i<n;i++) {
+                Node *node = q.front();
+                q.pop();
+                
+                if(node->left && !visited[node->left]) {
+                    isValid = 1;
+                    q.push(node->left);
+                    visited[node->left] = true;
+                }
+                if(node->right && !visited[node->right]) {
+                    isValid = 1;
+                    q.push(node->right);
+                    visited[node->right] = true;
+                }
+                
+                if(parent[node] && !visited[parent[node]]) {
+                    isValid = 1;
+                    q.push(parent[node]);
+                    visited[parent[node]] = true;
+                }
+            }
+            if(isValid) ans++;
+        }
+        return ans;
+    }
+    Node* markParent(Node* root, int target,
+                    map<Node*, Node*>& parent) {
+        queue<Node*> q;
+        q.push(root);
+        
+        Node *nodeToStart;
+
+        while (!q.empty()) {
+            Node* node = q.front();
+            q.pop();
+            if(node->data == target) nodeToStart = node;
+
+            if (node->left != NULL) {
+                parent[node->left] = node;
+                q.push(node->left);
+            }
+            if (node->right != NULL) {
+                parent[node->right] = node;
+                q.push(node->right);
+            }
+        }
+        return nodeToStart;
+    }
+    int minTime(Node* root, int target) {
+        // code here
+        map<Node*, Node*> parent;
+        Node* node = markParent(root, target, parent);
+        
+        int ans = findMaxDistance(node, parent);
+        return ans;
+    }
+
+
+
+Count total nodes in complete binary tree
+O(N)
+int count = 0;
+    void InOrder(TreeNode* node) {
+        if (node == NULL)
+            return;
+        InOrder(node->left);
+        count++;
+        InOrder(node->right);
+    }
+    int countNodes(TreeNode* root) {
+        InOrder(root);
+        return count;
+    }
+
+
+TC: O((logn)^2)
+SC: O(logN)
+
+int findRightHeight(TreeNode* node) {
+        int ans = 0;
+        while (node) {
+            ans++;
+            node = node->right;
+        }
+        return ans;
+    }
+
+    int countNodes(TreeNode* root) {
+        if (root == NULL)
+            return 0;
+
+        int lh = findLeftHeight(root);
+        int rh = findRightHeight(root);
+
+        if (lh == rh)
+            return (1 << lh) - 1;
+
+        return 1 + countNodes(root->left) + countNodes(root->right);
+    }
+
+
+
+Unique binary tree requirement
+bool isPossible(int a, int b) {
+        // code here
+        if((a==2 && b!=2) || (b==2 && a!=2)) return true;
+        
+        return false;
+    }
+
+
+
+
+
+Construct binary tree from PreOrder and InOrder Traversal
+
+TreeNode* constructTree(vector<int>& preorder, int preStart, int preEnd,
+                            vector<int>& inorder, int inStart, int inEnd,
+                            map<int, int>& mp) {
+        if (preStart > preEnd || inStart > inEnd)
+            return NULL;
+
+        TreeNode* root = new TreeNode(preorder[preStart]);
+
+        int inRoot = mp[root->val];
+        int numsLeft = inRoot - inStart;
+
+        root->left = constructTree(preorder, preStart + 1, preStart + numsLeft,
+                                   inorder, inStart, inRoot - 1, mp);
+        root->right = constructTree(preorder, preStart + numsLeft + 1, preEnd,
+                                    inorder, inRoot + 1, inEnd, mp);
+
+        return root;
+    }
+    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
+        map<int, int> mp;
+
+        for (int i = 0; i < inorder.size(); i++) {
+            mp[inorder[i]] = i;
+        }
+
+        TreeNode* root = constructTree(preorder, 0, preorder.size() - 1,
+                                       inorder, 0, inorder.size() - 1, mp);
+
+        return root;
+    }
+
+
+
+
+Construct binary tree from PostOrder and InOrder Traversal
+
+TreeNode* constructTree(vector<int>& postorder, int postStart, int postEnd,
+                            vector<int>& inorder, int inStart, int inEnd,
+                            map<int, int>& mp) {
+
+        if (postStart > postEnd || inStart > inEnd)
+            return NULL;
+
+        TreeNode* root = new TreeNode(postorder[postEnd]);
+
+        int inRoot = mp[root->val];
+        int numsLeft = inRoot - inStart;
+
+        root->left =
+            constructTree(postorder, postStart, postStart + numsLeft - 1,
+                          inorder, inStart, inRoot - 1, mp);
+        root->right =
+            constructTree(postorder, postStart + numsLeft, postEnd - 1, inorder,
+                          inRoot + 1, inEnd, mp);
+        return root;
+    }
+
+    TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
+        map<int, int> mp;
+
+        for (int i = 0; i < inorder.size(); i++) {
+            mp[inorder[i]] = i;
+        }
+
+        TreeNode* root = constructTree(postorder, 0, postorder.size() - 1,
+                                       inorder, 0, inorder.size() - 1, mp);
+
+        return root;
+    }
+
+
+serialize-deserialze tree
+    // Encodes a tree to a single string.
+    string serialize(TreeNode* root) {
+        if (!root)
+            return "";
+
+        string ans = "";
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+            TreeNode* node = q.front();
+            q.pop();
+
+            if (node == NULL)
+                ans.append("#,");
+            else
+                ans.append(to_string(node->val) + ',');
+
+            if (node != NULL) {
+                q.push(node->left);
+                q.push(node->right);
+            }
+        }
+        return ans;
+    }
+
+    // Decodes your encoded data to tree.
+    TreeNode* deserialize(string data) {
+        if (data.size() == 0)
+            return NULL;
+        stringstream s(data);
+        string str;
+        getline(s, str, ',');
+
+        TreeNode* root = new TreeNode(stoi(str));
+
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+            TreeNode* node = q.front();
+            q.pop();
+
+            getline(s, str, ',');
+            if (str == "#") {
+                node->left = NULL;
+            } else {
+                TreeNode* leftNode = new TreeNode(stoi(str));
+                node->left = leftNode;
+                q.push(leftNode);
+            }
+
+            getline(s, str, ',');
+            if (str == "#") {
+                node->right = NULL;
+            } else {
+                TreeNode* rightNode = new TreeNode(stoi(str));
+                node->right = rightNode;
+                q.push(rightNode);
+            }
+        }
+
+        return root;
+    }
+
+
+
+Morris traversal(InOrder/PreOrder)
+TC:O(N)
+SC:O(1)
+
+InOrder:
+TreeNode* curr = root;
+        while (curr != NULL) {
+            if (curr->left == NULL) {
+                ans.push_back(curr->val);
+                curr = curr->right;
+            } else {
+                TreeNode* prev = curr->left;
+                while (prev->right && prev->right != curr) {
+                    prev = prev->right;
+                }
+                if (prev->right == NULL) {
+                    prev->right = curr;
+                    curr = curr->left;
+                } else {
+                    prev->right = NULL;
+                    ans.push_back(curr->val);
+                    curr = curr->right;
+                }
+            }
+        }
+        return ans;
+
+
+
+ PreOrder:
+
+ TreeNode* curr = root;
+        while (curr != NULL) {
+            if (curr->left == NULL) {
+                ans.push_back(curr->val);
+                curr = curr->right;
+            } else {
+                TreeNode* prev = curr->left;
+                while (prev->right && prev->right != curr) {
+                    prev = prev->right;
+                }
+                if (prev->right == NULL) {
+                    prev->right = curr;
+                    ans.push_back(curr->val);
+                    curr = curr->left;
+                } else {
+                    prev->right = NULL;
+                    curr = curr->right;
+                }
+            }
+        }
+        return ans;
+
+
+Flatten binary tree to linked list
+(i)
+TC:O(N)
+SC:O(N)
+
+TreeNode* prev = NULL;
+    void flatten(TreeNode* root) {
+        if (root == NULL)
+            return;
+
+        flatten(root->right);
+        flatten(root->left);
+
+        root->left = NULL;
+        root->right = prev;
+        prev = root;
+    }
+
+(ii)
+TC:O(N)
+SC:O(N)
+use stack for iterative traversal
+
+
+
+(iii) Optimal
+TC:O(N)
+SC:O(1)
+
+void flatten(TreeNode* root) {
+        TreeNode *curr = root, *prev = NULL;
+        while (curr != NULL) {
+            if (curr->left != NULL) {
+                prev = curr->left;
+                while (prev->right) {
+                    prev = prev->right;
+                }
+                prev->right = curr->right;
+                curr->right = curr->left;
+                curr->left = NULL;
+            }
+            curr = curr->right;
+        }
+    }
+
+
+
+
+
+Binary search tree:
+
+
+Search in BST:
+TC:O(log2N)
+TreeNode* searchBST(TreeNode* root, int val) {
+    while (root != NULL && root->val != val) {
+        root = val < root->val ? root->left : root->right;
+    }
+    return root;
+}
+
+
+
+
+ceil in BST
+int ceil = -1;
+    while(root) {
+        if(root->data == input) {
+            ceil = root->data;
+            return ceil;
+        }
+        if(root->data > input) {
+            ceil=root->data;
+            root=root->left;
+        }
+        else {
+            root=root->right;
+        }
+    }
+    return ceil;
+
+
+
+floor in BST:
+int floor = -1;
+        while(root) {
+            if(root->data == x) {
+                floor = root->data;
+                return floor;
+            }
+            if(x > root->data) {
+                floor = root->data;
+                root=root->right;
+            }
+            else {
+                root=root->left;
+            }
+        }
+        return floor;
+
+
+
+Insert in BST
+if(root == NULL) return new TreeNode(val);
+        TreeNode *cur = root;
+        while(true) {
+            if(cur->val <= val) {
+                if(cur->right != NULL) {
+                    cur=cur->right;
+                }
+                else {
+                    cur->right = new TreeNode(val);
+                    break;
+                }
+            }
+            else {
+                if(cur->left != NULL) {
+                    cur=cur->left;
+                }
+                else {
+                    cur->left = new TreeNode(val);
+                    break;
+                }
+            }
+        }
+        return root;
+
+
+
+
+    TreeNode* findRightMost(TreeNode* node) {
+        if (node->right == NULL) {
+            return node;
+        }
+        return findRightMost(node->right);
+    }
+    TreeNode* construct(TreeNode* node) {
+        if (node->left == NULL)
+            return node->right;
+        else if (node->right == NULL)
+            return node->left;
+
+        TreeNode* rightChild = node->right;
+        TreeNode* lastRight = findRightMost(node->left);
+        lastRight->right = rightChild;
+        return node->left;
+    }
+    TreeNode* deleteNode(TreeNode* root, int key) {
+        if (root == NULL) {
+            return root;
+        }
+
+        if (root->val == key) {
+            return construct(root);
+        }
+
+        TreeNode* temp = root;
+        while (root != NULL) {
+            if (root->val > key) {
+                if (root->left != NULL && root->left->val == key) {
+                    root->left = construct(root->left);
+                    break;
+                } else {
+                    root = root->left;
+                }
+            } else {
+                if (root->right != NULL && root->right->val == key) {
+                    root->right = construct(root->right);
+                    break;
+                } else {
+                    root = root->right;
+                }
+            }
+        }
+        return temp;
+}
+
+
+
+alternate solution:
+
+if (!root)
+    return NULL;
+
+if (root->val < key)
+    root->right = deleteNode(root->right, key);
+
+else if (root->val > key)
+    root->left = deleteNode(root->left, key);
+
+else {
+    TreeNode* temp = root->right;
+    if (temp) {
+        while (temp->left)
+            temp = temp->left;
+        temp->left = root->left;
+        return root->right;
+    }
+    return root->left;
+}
+
+return root;
+
+
+
+
+Kth smallest element in BST
+TC:O(N)
+SC:O(N)
+
+    int ans = 0;
+    void inOrder(TreeNode* node, int& count, int k) {
+        if (node == NULL)
+            return;
+
+        inOrder(node->left, count, k);
+        count++;
+        if (count == k) {
+            ans = node->val;
+            return;
+        }
+        inOrder(node->right, count, k);
+    }
+    int kthSmallest(TreeNode* root, int k) {
+        int count = 0;
+        inOrder(root, count, k);
+        return ans;
+    }
+
+
+
+
+Validate binary tree:
+O(N)
+
+bool isValid(TreeNode* node, long lower, long upper) {
+        if (node == NULL)
+            return true;
+        if (node->val >= upper || node->val <= lower)
+            return false;
+
+        return isValid(node->left, lower, node->val) &&
+               isValid(node->right, node->val, upper);
+    }
+    bool isValidBST(TreeNode* root) {
+        return isValid(root, LONG_MIN, LONG_MAX);
+    }
+
+
+
+
+
+LCA in BST:
+TC:O(H)
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        if (root == NULL)
+            return NULL;
+
+        int val = root->val;
+        if (val > p->val && val > q->val) {
+            return lowestCommonAncestor(root->left, p, q);
+        } else if (val < p->val && val < q->val) {
+            return lowestCommonAncestor(root->right, p, q);
+        }
+        return root;
+    }
+
+
+
+Construct BST from preOrder travesal:
+TC:O(N)
+
+
+TreeNode* buildTree(vector<int>& preorder, int& index, int bound) {
+        if (index == preorder.size() || preorder[index] > bound)
+            return NULL;
+
+        TreeNode* root = new TreeNode(preorder[index++]);
+        root->left = buildTree(preorder, index, root->val);
+        root->right = buildTree(preorder, index, bound);
+        return root;
+    }
+    TreeNode* bstFromPreorder(vector<int>& preorder) {
+        int i = 0;
+        return buildTree(preorder, i, INT_MAX);
+    }
+
+
+
+
+BST Iterator
+
+stack<TreeNode*> st;
+
+    BSTIterator(TreeNode* root) { insertAll(root); }
+
+    int next() {
+        TreeNode* temp = st.top();
+        st.pop();
+        insertAll(temp->right);
+        return temp->val;
+    }
+
+    bool hasNext() { return !st.empty(); }
+
+    void insertAll(TreeNode* node) {
+        while (node != NULL) {
+            st.push(node);
+            node = node->left;
+        }
+    }
+
+
+
+
+17/06
+Two Sum IV
+(i) Better:
+- convert BST to inorder traversal. then solve like 2 sum problem for array.
+TC: O(N) + O(N)
+SC: O(N)
+
+
+(ii) Optimal
+- 
+TC:O(N)
+SC:O(H) * 2
+class BSTIterator {
+public:
+    stack<TreeNode*> st;
+    bool reverse = true;
+
+    BSTIterator(TreeNode* root, bool isReverse) {
+        reverse = isReverse;
+        insertAll(root);
+    }
+
+    int next() {
+        TreeNode* temp = st.top();
+        st.pop();
+        if (reverse)
+            insertAll(temp->left);
+        else
+            insertAll(temp->right);
+        return temp->val;
+    }
+
+    bool hasNext() { return !st.empty(); }
+
+    void insertAll(TreeNode* node) {
+        while (node != NULL) {
+            st.push(node);
+            if (reverse) {
+                node = node->right;
+            } else {
+                node = node->left;
+            }
+        }
+    }
+};
+
+class Solution {
+public:
+    bool findTarget(TreeNode* root, int k) {
+        if (!root)
+            return false;
+
+        BSTIterator low(root, false);
+        BSTIterator high(root, true);
+
+        int i = low.next();
+        int j = high.next();
+
+        while (i < j) {
+            if (i + j == k)
+                return true;
+            if (i + j < k)
+                i = low.next();
+            else
+                j = high.next();
+        }
+        return false;
+    }
+};
+
+
+
+
+Recover BST | Correct BST with two nodes swapped
+TC:O(N)
+SC: O(1) (if morris traversal used)
+
+TreeNode *first, *prev, *middle, *last;
+
+public:
+    void inorder(TreeNode* node) {
+        if (node == NULL)
+            return;
+
+        inorder(node->left);
+        if (node->val < prev->val) {
+            if (first == NULL) {
+                first = prev;
+                middle = node;
+            } else {
+                last = node;
+            }
+        }
+        prev = node;
+        inorder(node->right);
+    }
+
+    void recoverTree(TreeNode* root) {
+        first = middle = last = NULL;
+        prev = new TreeNode(INT_MIN);
+        inorder(root);
+        if (first && last)
+            swap(first->val, last->val);
+        else if (first && middle)
+            swap(first->val, middle->val);
+    }
+
+
+
+
+Largest BST
+TC:O(N)
+SC:O(1)
+
+struct NodeData {
+        int minNode, maxNode, maxSize;
+        NodeData(int minN, int maxN, int maxS) {
+            minNode=minN;
+            maxNode=maxN;
+            maxSize=maxS;
+        }
+    };
+    
+    NodeData findLargest(Node *node) {
+        if(!node) {
+            return NodeData(INT_MAX, INT_MIN, 0);
+        }
+        
+        NodeData left = findLargest(node->left);
+        NodeData right = findLargest(node->right);
+        
+        if(left.maxNode < node->data && node->data < right.minNode) {
+            return NodeData(min(node->data,left.minNode), 
+            max(node->data, right.maxNode), left.maxSize+right.maxSize+1);
+        }
+        return NodeData(INT_MIN, INT_MAX, max(left.maxSize,right.maxSize)); 
+        
+    }
+  public:
+    /*You are required to complete this method */
+    // Return the size of the largest sub-tree which is also a BST
+    int largestBst(Node *root) {
+        // Your code here
+        return findLargest(root).maxSize;
+        
+    }
+
+
+10/07/2025
+min element in BST
+
+int ans=INT_MAX;
+    void dfs(Node * root) {
+        if(root==NULL) return;
+        
+        ans=min(ans,root->data);
+        dfs(root->left);
+        dfs(root->right);
+    }
+    int minValue(Node* root) {
+        // Code here
+        // dfs(root);
+        // return ans;
+        if(root==NULL) {
+            return 0;
+        }
+        if(root->left==NULL) return root->data;
+        return minValue(root->left);
+    }
+
+
+
+13/07
+
+Boundary traversal of binary tree
+TC:O(N)
+SC:O(N)
+
+class Solution {
+  public:
+    bool isLeaf(Node* root){
+        if(!root->left and !root->right) return true;
+        else return false;
+    }
+    
+    void addLeft(Node *root,vector<int> &ans) {
+        Node *temp = root->left;
+        while(temp) {
+            if(!isLeaf(temp)) {
+                ans.push_back(temp->data);
+            }
+            
+            if(temp->left!=NULL) {
+                temp=temp->left;
+            }
+            else {
+                temp=temp->right;
+            }
+        }
+    }
+    
+    void addLeaves(Node *root, vector<int> &ans) {
+        if(isLeaf(root)) {
+            ans.push_back(root->data);
+            return;
+        }
+        
+        if(root->left) {
+            addLeaves(root->left, ans);
+        }
+        if(root->right) {
+            addLeaves(root->right,ans);
+        }
+    }
+    
+    void addRight(Node *root,vector<int> &ans) {
+        Node *temp = root->right;
+        vector<int> res;
+        while(temp) {
+            if(!isLeaf(temp)) {
+                res.push_back(temp->data);
+            }
+            
+            if(temp->right!=NULL) {
+                temp=temp->right;
+            }
+            else {
+                temp=temp->left;
+            }
+        }
+        for(int i=res.size()-1;i>=0;i--) {
+            ans.push_back(res[i]);
+        }
+    }
+    vector<int> boundaryTraversal(Node *root) {
+        // code here
+        vector<int> ans;
+        if(!root) return ans;
+        if(!isLeaf(root)) ans.push_back(root->data);
+        
+        addLeft(root, ans);
+        addLeaves(root, ans);
+        addRight(root, ans);
+        return ans;
+    }
+};
+
+
+Root to leaf path in BT
+
+
+class Solution {
+  public:
+    void solve(Node *root, vector<vector<int>> &ans, vector<int> &temp) {
+        if(!root) {
+            return;
+        }
+        
+        temp.push_back(root->data);
+        if(root->left==NULL && root->right==NULL) {
+            ans.push_back(temp);
+        }
+        
+        solve(root->left,ans,temp);
+        solve(root->right,ans,temp);
+        temp.pop_back();
+        
+    }
+    vector<vector<int>> Paths(Node* root) {
+        // code here
+                
+        vector<vector<int>> ans;
+        if(root==NULL) return ans;
+        
+        vector<int> temp;
+        solve(root, ans, temp);
+        return ans;
+    }
+};
+
+
+
+
+Inorder successor in BST
+O(H)
+int inOrderSuccessor(Node *root, Node *x) {
+        // Your code here
+
+        int ans = -1;
+        while(root!=NULL) {
+            if(x->data>=root->data) {
+                root=root->right;
+            }
+            else {
+                ans=root->data;
+                root=root->left;
+            }
+        }
+        return ans;
+        
+
+
+
+
+
+predecessor and succesor in BST
+TC:O(H)
+class Solution {
+  public:
+    Node* findPrec(Node *root, int key){
+        Node *temp = root;
+        Node *prec = NULL;
+        while(temp!=NULL) {
+            if(key > temp->data) {
+                prec = temp;
+                temp=temp->right;
+            }
+            else {
+                temp=temp->left;
+            }
+        }
+        return prec;
+    }
+    
+    Node* findSucc(Node *root, int key){
+        Node *temp = root;
+        Node *succ = NULL;
+        while(temp!=NULL) {
+            if(key >= temp->data) {
+                temp=temp->right;
+            }
+            else {
+                succ = temp;
+                temp=temp->left;
+            }
+        }
+        return succ;
+    }
+    vector<Node*> findPreSuc(Node* root, int key) {
+        // code here
+        Node *prec = findPrec(root,key);
+        Node *succ = findSucc(root,key);
+        return {prec,succ};
+    }
+};
+

@@ -1,0 +1,828 @@
+Linked list
+     21/04/2025
+
+     Insertion and Deletion
+ in Linked list.
+ 
+
+ 22/04
+
+ Reverse doubl link list
+
+  if(head == NULL || head->next == NULL) return head;
+        DLLNode *prev = NULL;
+        DLLNode *temp = head;
+        while(temp != NULL) {
+            prev = temp->prev;
+            temp->prev = temp->next;
+            temp->next = prev;
+            temp = temp->prev;
+        }
+        
+        return prev->prev;        int n = mat.size();
+        int m = mat[0].size();
+        int high=INT_MIN,low=INT_MAX;
+         
+        for(int i=0;i<n;i++) {
+            low = min(low,mat[i][0]);
+            high = max(high,mat[i][m-1]);
+        }
+        while(low<=high) {
+            int mid=(low+high)/2;
+            int smallerOrEquals = calculate(mat,mid,n,m);
+            if(smallerOrEquals <= ((n*m)/2)) {
+                low=mid+1;
+            }
+            else {
+                high=mid-1;
+            }
+        }
+        return low;
+    }
+
+
+
+ Linked list
+ 21/04/2025
+
+ Insertion and Deletion in Linked list.
+ 
+
+ 22/04
+
+ Reverse doubl link list
+
+  if(head == NULL || head->next == NULL) return head;
+    DLLNode *prev = NULL;
+    DLLNode *temp = head;
+    while(temp != NULL) {
+        prev = temp->prev;
+        temp->prev = temp->next;
+        temp->next = prev;
+        temp = temp->prev;
+    }
+       
+    return prev->prev;
+
+
+23/04
+Middle of Linked list
+(i) Brute 
+- find length of linked list. and return (n/2) + 1 node.
+
+(ii) Optimal (tortoise & hare algorithm)
+- 	ListNode *slow = head, *fast = head;
+
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+        return slow;
+
+
+
+reverse a link list
+(i) Brute
+	- use stack to store data and pop to reverse it. 
+
+(ii) Optimal
+	- ListNode *temp = head, *front = head, *prev = NULL;
+        while (temp != nullptr) {
+            front = temp->next;
+            temp->next = prev;
+            prev = temp;
+            temp = front;
+        }
+        return prev;
+
+
+
+Detect a loop or cycle in LinkedList
+(i) Brute 
+	- use map to store visited node. and check that current node exists. TC: O(N * logn) SC: O(N)
+
+(ii) Optimal
+	- tortoise and hare 
+	ListNode *slow = head, *fast = head;
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+            if (slow == fast) {
+                return true;
+            }
+        }
+        return false;
+
+
+Find starting point of cycle/loop 
+(i) Brute
+	- use map to store visited node and check it exists or not.
+
+(ii) Optimal
+	- tortoise and hare
+	ListNode *slow = head, *fast = head;
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+            if (slow == fast) {
+                slow = head;
+                while (slow != fast) {
+                    slow = slow->next;
+                    fast = fast->next;
+                }
+                return slow;
+            }
+        }
+        return NULL;
+
+
+Find length of loop in linked list
+(i) Brute
+	- use map to store node and index of node. if node exists then answer will be index-index of that element in map.
+
+(ii) Optimal
+	- tortoise and hare
+	Node *fast = head,*slow=head;
+        
+        while(fast != NULL && fast->next != NULL) {
+            slow=slow->next;
+            fast = fast->next->next;
+            if(slow==fast) {
+                int count = 1;
+                slow=slow->next;
+                while(slow!=fast) {
+                    slow=slow->next;
+                    count++;
+                }
+                return count;
+            }
+        }
+        return 0;
+
+
+25/04
+Check if LL is palindrome or not
+(i) Brute
+	- use stack to store data-> compare top of stack with current element and check . TC: O(2N) SC: O(N)
+
+(ii) Optimal
+	- TC: O(N) SC: O(1)
+
+	if (head == NULL || head->next == NULL)
+            return true;
+        ListNode *slow = head, *fast = head;
+        while (fast->next != NULL && fast->next->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        ListNode* newHead = reverse(slow->next);
+        ListNode *first = head, *second = newHead;
+        while (second != NULL) {
+            if (first->val != second->val) {
+                reverse(newHead);
+                return false;
+            }
+            first = first->next;
+            second = second->next;
+        }
+        reverse(newHead);
+        return true;
+
+
+26/04
+Odd and Even linked list
+(i) Brute
+	- use another array and iterate array two times-> first time insert odd indices element and second time even indices element.
+	then traverse another time on array and fill data to node. O(2N). SC: O(N)
+
+(ii) Optimal
+	- 
+	if (head == NULL || head->next == NULL)
+            return head;
+        ListNode *odd = head, *even = head->next, *evenHead = head->next;
+        while (even != NULL && even->next != NULL) {
+            odd->next = odd->next->next;
+            even->next = even->next->next;
+
+            odd = odd->next;
+            even = even->next;
+        }
+        odd->next = evenHead;
+        return head;
+
+
+Remove nth Node from end of linked list
+(i) Brute
+	- Count no of nodes in linked list-> travarse through LL and reach at count-n and do temp->next=temp->next->next;
+	TC: O(N) + O(N-n) 
+
+(ii) Optimal
+	- TC: O(N)
+	ListNode *fast = head, *slow = head;
+        for (int i = 0; i < n; i++) {
+            fast = fast->next;
+        }
+        if (fast == NULL) {
+            return head->next;
+        }
+        while (fast->next != NULL) {
+            fast = fast->next;
+            slow = slow->next;
+        }
+
+        ListNode* temp = slow->next;
+        slow->next = slow->next->next;
+        delete temp;
+        return head;
+
+
+
+Delete the middle of linked list.
+(i) Brute
+	- count length of LL-> traverse till floor(N/2)(node before middle). and delete next node.
+		TC: O(N + N/2)
+
+(ii) Optimal
+	- TC: O(N/2)
+	ListNode *slow = head, *fast = head;
+        if (head == NULL || head->next == NULL)
+            return NULL;
+        fast = fast->next->next;
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+        ListNode* temp = slow->next;
+        slow->next = slow->next->next;
+        delete temp;
+        return head;
+
+
+
+Add two numbers
+(i) Optimal
+	- TC: O(max(n1.n2))
+ListNode *temp1 = l1, *temp2 = l2;
+        int carry = 0;
+        ListNode* dummy = new ListNode(-1);
+        ListNode* curr = dummy;
+        while (temp1 != NULL || temp2 != NULL) {
+            int sum = carry;
+            if (temp1)
+                sum += temp1->val;
+            if (temp2)
+                sum += temp2->val;
+            ListNode* newNode = new ListNode(sum % 10);
+            carry = sum / 10;
+
+            curr->next = newNode;
+            curr = curr->next;
+
+            if (temp1)
+                temp1 = temp1->next;
+            if (temp2)
+                temp2 = temp2->next;
+        }
+        if(carry) {
+            ListNode *newNode = new ListNode(carry);
+            curr->next = newNode;
+        }
+        return dummy->next;
+
+
+
+Sort LL
+(i) Brute
+	- use array to store elements and sort it. then put all elements back to LL TC: O(N + NlogN + N) SC: O(N)
+
+(ii) Optimal
+	- TC: O(NlogN) SC: O(N)
+	ListNode* merge(ListNode* l1, ListNode* l2) {
+        if (l1 == NULL)
+            return l2;
+        if (l2 == NULL)
+            return l1;
+        if (l1->val < l2->val) {
+            l1->next = merge(l1->next, l2);
+            return l1;
+        } else {
+            l2->next = merge(l1, l2->next);
+
+            return l2;
+        }
+    }
+    ListNode* sortList(ListNode* head) {
+        if (head == NULL || head->next == NULL)
+            return head;
+
+        ListNode *slow = head, *fast = head->next;
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        ListNode* rightNode = sortList(slow->next);
+
+        slow->next = NULL;
+        return merge(sortList(head), rightNode);
+    }
+     
+
+
+Sort LL of 0's 1's and 2's 
+(i) Brute:
+	- store count of 0,1,2 and for each traverse through list and assign to it. O(2N) . SC: O(1)
+
+(ii) Optimal
+	- 
+	if(head==NULL || head->next == NULL) {
+            return head;
+        }
+        Node *zeroHead = new Node(-1), *oneHead = new Node(-1), *twoHead = new Node(-1);
+        
+        Node *zero = zeroHead, *one = oneHead, *two = twoHead;
+        
+        Node *temp = head;
+        while(temp != NULL) {
+            if(temp->data == 0) {
+                zero->next = temp;
+                zero=zero->next;
+            }
+            else if(temp->data == 1) {
+                one->next = temp;
+                one=one->next;
+            }
+            else {
+                two->next=temp;
+                two = two->next;
+            }
+            temp=temp->next;
+        }
+        
+        zero->next=(oneHead->next) ? oneHead->next : twoHead->next;
+        one->next=twoHead->next;
+        two->next = NULL;
+        Node *newHead = zeroHead->next;
+        delete zeroHead;
+        delete oneHead;
+        delete twoHead;
+        
+        return newHead;
+        
+
+Find the intersection point of 2 LinkedList
+(i) Brute
+	- use map to store visited node. if present return that node. O(N1LogN1 + N2logN2). SC: O(N)
+
+(ii) Better
+	- O(n1) + O(2n2) SC: O(1) 
+	ListNode* Collision(ListNode* temp1, ListNode* temp2, int d) {
+        while (d) {
+            d--;
+            temp2 = temp2->next;
+        }
+        while (temp1 != temp2) {
+            temp1 = temp1->next;
+            temp2 = temp2->next;
+        }
+        return temp1;
+    }
+    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {
+        ListNode *temp1 = headA, *temp2 = headB;
+        int n1 = 0, n2 = 0;
+        while (temp1) {
+            n1++;
+            temp1 = temp1->next;
+        }
+        while (temp2) {
+            n2++;
+            temp2 = temp2->next;
+        }
+        if (n1 < n2) {
+            return Collision(headA, headB, n2 - n1);
+        } else {
+            return Collision(headB, headA, n1 - n2);
+        }
+    }
+
+(iii) Optimal
+	- O(n1+n2)
+	ListNode *temp1 = headA, *temp2 = headB;
+        if (headA == NULL || headB == NULL)
+            return NULL;
+        while (temp1 != temp2 && temp1 != NULL && temp2 != NULL) {
+            temp1 = temp1->next;
+            temp2 = temp2->next;
+            if (temp1 == temp2) {
+                return temp1;
+            }
+            if (temp1 == NULL) {
+                temp1 = headB;
+            }
+            if (temp2 == NULL) {
+                temp2 = headA;
+            }
+        }
+        return temp1;
+
+
+Add 1 to a number represented by LinkedList
+(i) Brute
+	- reverse it sum it then reverse it. O(3N) SC: O(1)
+
+(ii) Optimal
+	- recursion
+	TC: O(N) SC: O(N)
+	int helper(Node *node) {
+        if(node==NULL) return 1;
+        int carry = helper(node->next);
+        node->data = node->data +carry;
+        if(node->data < 10) return 0;
+        node->data = 0;
+        return 1;
+    }
+    
+    Node* addOne(Node* head) {
+        // Your Code here
+        int carry = helper(head);
+        if(carry == 1) {
+            Node *newNode = new Node(1);
+            newNode->next=head;
+            return newNode;
+        } 
+        return head;
+        // return head of list after adding one
+    }
+
+
+Reverse Nodes in k Group
+(i) Optimal
+	- O(N) + O(N)
+ListNode* reverse(ListNode* head) {
+        ListNode *temp = head, *front = head, *prev = NULL;
+        while (temp != nullptr) {
+            front = temp->next;
+            temp->next = prev;
+            prev = temp;
+            temp = front;
+        }
+        return prev;
+    }
+    ListNode* findKthNode(ListNode* temp, int k) {
+        k--;
+        while (temp != NULL && k > 0) {
+            k--;
+            temp = temp->next;
+        }
+        return temp;
+    }
+    ListNode* reverseKGroup(ListNode* head, int k) {
+        ListNode *temp = head, *nextNode, *prevNode = NULL;
+        while (temp != NULL) {
+            ListNode* kthNode = findKthNode(temp, k);
+            if (kthNode == NULL) {
+                if (prevNode)
+                    prevNode->next = temp;
+                break;
+            }
+            nextNode = kthNode->next;
+            kthNode->next = NULL;
+            reverse(temp);
+            if (temp == head) {
+                head = kthNode;
+            } else {
+                prevNode->next = kthNode;
+            }
+            prevNode = temp;
+            temp = nextNode;
+        }
+        return head;
+    }
+
+
+Rotate LL
+(i) Optimal
+	- O(2N)
+	ListNode* findKthNode(ListNode* head, int k) {
+        ListNode* temp = head;
+        k--;
+        while (k > 0) {
+            k--;
+            temp = temp->next;
+        }
+        return temp;
+    }
+    ListNode* rotateRight(ListNode* head, int k) {
+        if(head == NULL) return NULL;
+        int len = 1;
+        ListNode* temp = head;
+        while (temp->next != NULL) {
+            len++;
+            temp = temp->next;
+        }
+
+        if (k % len == 0)
+            return head;
+        k = k % len;
+        temp->next = head;
+
+        ListNode* newLastNode = findKthNode(head, len - k);
+        ListNode* newHeadNode = newLastNode->next;
+        newLastNode->next = NULL;
+        return newHeadNode;
+    }
+
+
+Merge two sorted linked list
+(i) Brute
+	- use array to store both LL data-> sort it -> convert to LL
+	O(NLogN) SC: O(N)
+
+(ii) Optimal
+	- use mergesort technique
+	if(list1 == NULL) return list2;
+        if(list2 == NULL) return list1;
+
+        if(list1->val < list2->val) {
+            list1->next = mergeTwoLists(list1->next, list2);
+            return list1;
+        }
+        else {
+            list2->next = mergeTwoLists(list1,list2->next);
+            return list2;
+        }
+
+    - another optimal
+    ListNode* dummyNode = new ListNode(-1);
+        ListNode* curr = dummyNode;
+        while (list1 != NULL && list2 != NULL) {
+            if (list1->val < list2->val) {
+                curr->next = list1;
+                curr = curr->next;
+                list1 = list1->next;
+            } else {
+                curr->next = list2;
+                curr = curr->next;
+                list2 = list2->next;
+            }
+        }
+        if (list1)
+            curr->next = list1;
+        else
+            curr->next = list2;
+
+        return dummyNode->next;
+
+
+
+Flatten a Linked list
+(i) Brute
+	- use array to store data-> sort it-> create new linked list. 
+	O(NM) + O(XLogX)(x=NM) + O(NM) SC: O(NM)
+
+(ii) Optimal
+	- O(N)* O(2M) SC: O(N)
+	Node *merge(Node *list1, Node *list2) {
+        Node *dummyNode = new Node(-1);
+        Node *curr = dummyNode;
+        
+        while(list1!=NULL && list2!=NULL) {
+            if(list1->data < list2->data) {
+                curr->bottom=list1;
+                curr=list1;
+                list1=list1->bottom;
+            }
+            else {
+                curr->bottom=list2;
+                curr=list2;
+                list2=list2->bottom;
+            }
+        }
+        if(list1) curr->bottom = list1;
+        else curr->bottom = list2;
+        return dummyNode->bottom;
+    }
+    // Function which returns the  root of the flattened linked list.
+    Node *flatten(Node *root) {
+        // Your code here
+        if(root == NULL || root->next==NULL) return root;
+        
+        Node * mergeHead = flatten(root->next);
+        return merge(root, mergeHead);
+    }
+
+
+Copy List with Random Pointers
+(i) Brute 
+	- use map store original->copy pointer. 
+	O(N) + O(N) SC: O(N)
+
+(ii) Optimal
+	- Insert copy nodes in between
+	- connect random pointers
+	- convert next pointer
+	- O(3N) SC: O(N)
+	   Node* temp = head;
+
+        // insert copy in between
+        while (temp != NULL) {
+            Node* copyNode = new Node(temp->val);
+            copyNode->next = temp->next;
+            temp->next = copyNode;
+            temp = temp->next->next;
+        }
+
+        // connect random pointers
+        temp = head;
+        while (temp != NULL) {
+            Node* copyNode = temp->next;
+            copyNode->random = (temp->random) ? temp->random->next : NULL;
+            temp = temp->next->next;
+        }
+
+        // connect next pointer
+        Node* dummmyNode = new Node(-1);
+        Node* curr = dummmyNode;
+        temp = head;
+        while (temp != NULL) {
+            curr->next = temp->next;
+            temp->next = temp->next->next;
+            curr = curr->next;
+            temp = temp->next;
+        }
+
+        return dummmyNode->next;
+
+
+
+Delete all occurrences of a Key in DLL
+(i) Optimal
+	O(N)
+	- void deleteAllOccurOfX(struct Node** head_ref, int x) {
+        // Write your code here
+        struct Node *temp=*head_ref, *prevNode;
+        while(temp != NULL) {
+            struct Node *nextNode;
+            if(temp->data == x) {
+                if(temp==*head_ref) {
+                    *head_ref=temp->next;
+                }
+                nextNode = temp->next;
+                prevNode = temp->prev;
+                if(nextNode != NULL) nextNode->prev = prevNode;
+                if(prevNode != NULL) prevNode->next=nextNode;
+                free(temp);
+                temp=nextNode;
+            }
+            else {
+                temp=temp->next;
+            }
+        }
+    }
+
+
+Find all pairs with given sum in DLL
+(i) Brute
+	- use two loops and check sum. 
+	O(N^2)
+
+(ii) Optimal
+	- two pointer
+	vector<pair<int,int>> ans;
+        Node *right = head;
+        Node *left = head;
+        while(right->next!=NULL) {
+            right=right->next;
+        }
+        
+        while(left->data<right->data) {
+            if(left->data + right->data == target) {
+                ans.push_back({left->data,right->data});
+                left=left->next;
+                right=right->prev;
+            }
+            else if(left->data + right->data < target) {
+                left=left->next;
+            }
+            else {
+                right=right->prev;
+            }
+        }
+        return ans;
+
+
+
+
+Remove duplicates from a sorted doubly linked list
+(i) Optimal
+	- O(N)
+Node *temp=head;
+        while(temp != NULL && temp->next!=NULL) {
+            Node *nextNode = temp->next;
+            while(nextNode != NULL && nextNode->data == temp->data) {
+                Node *deleted = nextNode->next;
+                delete nextNode;
+                nextNode=deleted;
+            }
+            temp->next=nextNode;
+            if(nextNode) nextNode->prev = temp;
+            temp=temp->next;
+        }
+        return head;
+
+
+
+Merge K sorted LL.
+(i) Brute
+	- use array to store all element -> sort-> convert to LL.
+	O(NK) + O(NKlogNK) + O(NK)
+
+(ii) Better
+	- use merge two sorted list technique
+	N + 2N + 3N + 4N .... KN
+	N(1 + 2 + 3 + .... K)
+	N*K(k+1)/2
+
+(iii) Optimal
+	- use priority queue (min-heap).
+	O(klogk) O(KN*3logK)
+	SC: O(k)
+
+	priority_queue<pair<int, ListNode*>, vector<pair<int, ListNode*>>,
+                       greater<pair<int, ListNode*>>>
+            pq;
+        for (int i = 0; i < lists.size(); i++) {
+            if (lists[i])
+                pq.push({lists[i]->val, lists[i]});
+        }
+        ListNode* dummyNode = new ListNode(-1);
+        ListNode* temp = dummyNode;
+
+        while (!pq.empty()) {
+            auto it = pq.top();
+            temp->next = it.second;
+            pq.pop();
+            if (it.second->next) {
+                pq.push({it.second->next->val, it.second->next});
+            }
+            temp = temp->next;
+        }
+        return dummyNode->next;
+
+
+Swap Nodes in pairs
+(i) Optimal
+	- same as reverse nodes in group k
+
+
+
+
+Remove linked list element with value k
+(i) Optimal
+	- 
+	ListNode *temp=head, *prev = NULL;
+        while(temp!=NULL) {
+            if(temp->val==val) {
+                if(temp==head) {
+                    head=head->next;
+                }
+                else {
+                    prev->next = temp->next;
+                    ListNode *deleteNode = temp;
+                    temp=temp->next;
+                    delete deleteNode; 
+                    continue;
+                }
+            }
+            prev=temp;
+            temp=temp->next;
+        }
+        return head;
+
+
+Reverse Linked List II (reverse the nodes of the list from position left to position right)
+(i) Optimal
+	- 
+	ListNode *temp = head, *nextNode, *prevNode = NULL;
+
+        int count = 0;
+        while (temp != NULL) {
+            count++;
+            if (count == left) {
+                break;
+            }
+            prevNode = temp;
+            temp = temp->next;
+        }
+        ListNode* kthNode = findKthNode(temp, right - left + 1);
+        nextNode = kthNode->next;
+        kthNode->next = NULL;
+        reverse(temp);
+        if (temp == head) {
+            head = kthNode;
+        } else {
+            prevNode->next = kthNode;
+        }
+        temp->next = nextNode;
+        return head;

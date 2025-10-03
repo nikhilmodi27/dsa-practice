@@ -1,0 +1,2716 @@
+30/04
+
+Why Map is used 
+- we can declare at most 10^6 size of array in main and 10^7 outside main.
+- map uses Three methods
+	(i) division method
+	(ii) folding method
+	(iii) ....
+
+- so map is efficeint
+
+- always prefer unordered_map over map. if it gives tle then use map. 
+
+
+
+Array
+
+01/04
+Left Rotate an array by k place
+(i) Optimal
+	- use three time reverse.
+
+
+Move zeros to end
+(i) optimal
+	- use two pointer O(N)
+
+
+
+02/04
+
+Find Missing number
+(i) Optimal
+	- find sum of n numbers and subtract it from sum of array. 
+	- XOR solution
+
+Maximum Consecutive ones
+(i) Brute Force
+	- Use nested array. TC: O(N^2)
+
+(ii) Optimal 
+	- Use two pointer. TC: O(N)
+
+
+
+Find the number that appear once, and other number twice
+(i) Brute force
+	- Use map data structure to store frequency of each element of array. Then traverse through map and check if frequency of any element is one then return that element. Time complexity is o(NlogN).
+
+(ii) Optimal
+	- Do xor of all elements. answer is xor of all elements because if you do x^x = 0. so at last you will get element that is appearing once. TC: o(N).
+
+
+
+03/04
+
+Longest subarray with sum K (positive, zero and negative numbers)
+(i) Brute Force
+	- Use three for loops and check if sum == k, find max length O(N^3) 
+	- Use two loops, O(N^2)
+
+(ii) Optimal
+	- Use map to store prefix sum of elements. O(NlogN)
+
+	- if arrray contains only positive then two pointer approach is optimal. O(N)
+
+
+2 sum
+(i) Brute force 
+	- Use two arrays O(N^2)
+
+(ii) Optimal
+	- Use map to store element and index. find sum - element in map. if it exists. then it is the answer. O(NlogN)
+	- sort and use two pointer O(NlogN)
+
+
+06/04
+Sort an array of 0's 1's and 2's.
+(i) Brute force
+	- use sort function O(NlogN)
+
+(ii) Better
+	- maintain count for each variable. then run loop for each variable and fill values. O(2N)
+
+(iii) Optimal (Dutch National Flag Algorithm)
+	- use three pointers O(N)
+
+
+
+Majority element (>n/2 times)
+(i) Brute
+	- use two loops O(N^2)
+
+(ii) Better
+	- use map to store frequency of each element then traverse through map to find answer. O(NlogN)
+
+(iii) Optimal (Moore's voting algorithm)
+	- use count O(N)
+
+
+
+
+Maximum subarray sum
+(i) Brute
+	- Generate all subarray and find max sum O(N^3)
+
+(ii) Better
+	- Without generating subarray calculate sum of subarray O(N^2)
+
+
+(iii) Optimal (Kadane's algorithm)
+	- Use two varible maximum_sum and sum. O(N)
+
+
+Best time to buy/sell stock
+(i) Optimal
+	- Iterate over array and keep track of minimum value and difference between current value and minimum value. O(N) 
+
+
+07/04
+
+Rearrange array elements by sign (no. of positive == no. of negative)
+(i) Brute
+	- create two array of size n/2.(positive and negative array). then run a loop for n/2 times to assign elements TC:O(2N) SC:O(N)
+
+(ii) Optimal
+	- create another array of size n. then traverse through elements and insert according to sign. TC: O(N) SC: O(N) 
+
+
+Next permutation
+(i) Brute
+	- Generate all permutation-> linear search -> then next permutation O(N! * N)
+
+(ii) Better
+	- next_permutation in c++
+
+(iii) Optimal
+	- Longer prefix match-> find greater than prefix match but the smallest one->try to keep sort the remaining array. O(3N)
+
+
+
+
+
+
+
+08/04
+Leaders in Array
+(i) Brute
+	- use two loops O(N^2)
+
+(ii) Optimal
+	- run loop from backwards and find max number, if a current number is greater than max than add it to ans array. O(N)
+
+
+
+Longest consecutive sequence
+(i) Brute
+	- use two loops O(N^2)
+
+(ii) Better
+	- sort the array-> maintain longest, curentCount ans last smallest. O(NlogN + N)
+
+(iii) Optimal
+	- Use set to insert every element in set.then traverse through element and find that x-1 doesn't exits. if doesn't we will find all elements further. O(N + N).
+
+
+
+Rotate matrix by 90 degrees
+(i) Brute force
+	- create another array sc:O(N^2) TC: O(N^2)
+
+(ii) Optimal
+	- transpose and reverse it. SC: O(1)
+
+
+
+09/04
+Set Matrix Zeros
+(i) Brute
+	- Run loop and if arr[i][j] == 0 then mark entire row and column as -1(except 0). then traverse another time and convert -1 to zero O(n*m*(n+m) + n*m)
+
+(ii) Better
+	- create two array of size m and n. then traverse through matrix if arr[i][j] == 0 -> row[i] and col[j] = 1. then another time traverse through matrix if row[i] or col[j] == 1 then make arr[i][j] = 0. O(n*m + n*m). SC: O(n + m)
+
+(iii) Optimal
+	- same as above approach but not create two array. SC: O(1)
+
+
+Spiral matrix
+(i) Optimal
+	- while top<=bottom ans left<=right -> print left to right, right to bottom, bottom to left, left to top TC: O(n*m)
+
+
+
+
+
+10/04
+Number of subarray with sum k
+(i) Brute
+	- Use two for loops then iterate from i to j and sum it. if sum==k increase count by 1. O(N^3)
+
+
+(ii) Better
+	- same as above loop but not iterate from i to j and sum it. O(N^2)
+
+
+(iii) Optimal
+	- iterate through array and store prefix sum and count of that sum in map. also maintain total prefix sum. at a given point find prefix sum - k in map. if exits add value of it. O(NlogN)
+
+
+
+Pascal triangle
+(i) Optimal
+        for (int i = 0; i < numRows; i++) {
+            vector<int> ansRow;
+            long long mul = 1;
+            ansRow.push_back(1);
+            for (int j = 1; j <= i; j++) {
+                mul = mul * ((i + 1) - j);
+                mul = mul / j;
+                ansRow.push_back(mul);
+            }
+            ans.push_back(ansRow);
+        }
+
+
+ Majority element II (>n/3 times)
+ (i) Better
+ 	- Use map to store freq. of elements. O(NlogN)
+
+ (ii)Optimal
+ 	- iterate over array and maintain two count and two element. same as majority n/2   O(2N)
+
+
+
+11/04
+
+3 sum
+(i) Brute
+	- iterate using three loops. if sum matches then insert that triplet in set and check uniqueness. O(N^3) * O(logN)
+
+(ii) Better
+	- iterate using two loops. and find -(arr[i]+arr[j]) in set. then insert current element in set. then do as above. 
+	  O(N^2) * log(M)
+
+
+(iii) Optimal
+	- sort the array. then use two pointer algorithm. O(NlogN) + O(N*N)
+
+
+
+4 sum
+(i) Brute
+	- iterate using four loops. then same as 3 sum. 
+
+(ii) Better
+	- iterate using three loops. same as 3 sum. O(N^3) * log(M)
+
+
+(iii) Optimal
+	- sort the array. run two loops and use two pointers. O(N^3) + O(NlogN)
+
+
+
+
+12/04
+Number of subarray with Xor K
+(i) Brute
+	- use two loops to itereate over array. then iterate over i->j and find xor of it. if matches then increase count .O(N^3)
+
+
+(ii) Better
+	- use two loops. and find xor . O(N^2)
+
+
+(iii) Optimal
+	- store xor of all elements in map. and at every position find xr^k and add it. O(NlogN)
+
+
+
+
+Merge overlapping intervals
+(i) Brute
+	- sort array. then use two loops. O(Nlogn) + o(2n)
+
+
+(ii) Optimal
+	- sort the array. iterate over array and find optimal. O(NlogN) + O(N)
+
+
+
+Merge two sorted arrays without extra space
+(i) optimal
+	- use two pointer TC: O(n+m)
+
+
+Missing and repeating in array
+(i) Brute
+	- use two nested loops to find repeating and missing number using count of element. O(N^2)
+
+(ii) Better
+	- use hasharr of size n+1 to store freq. of elements. then iterate 1->n and if freq==2->rep and freq==0->miss.O(2N) sc: O(N)
+
+(iii) Optimal
+	- use math formula to calculate sum of arr - sum of n and sum of square of arr - sum of square of n. then find two values:
+	TC: O(N) sc: O(1)
+
+
+Reverse pairs
+(i) Brute
+	- Run two nested and check a[i] > 2*a[j+1] ans increase count. TC: O(N^2)
+
+
+(ii) Optimal:
+	- use merge sort techniques. O(nlogn) 
+
+
+Maximum product subarray
+(i) Brute 
+	- use two nested loops and calculate product ans find max
+
+(ii) Optimal
+	- use prefx and suffix product. O(N) 
+
+
+Binary Search
+
+13/04
+Lower bound (smallest element such that arr[i]>=target)
+
+upper bound (smallest index such that arr[i]>target)
+
+search insert position
+(i) optimal 
+	- find lower bound
+
+
+Find floor in sorted array
+(i) Optimal
+	- use revert condition of lower bound
+
+
+Find first and last occurence of x
+(i) Optimal
+	- find lower bound and upper bound. if(lowerbound == size or lowerbound !=x) then return -1,-1 else return lb,ub-1; O(logN)
+
+
+Search in rotated sorted array(unique elements)
+(i) Optimal
+	- use extented version of binary search
+	while (low <= high) {
+        int mid = (low + high) / 2;
+        if (nums[mid] == target) {
+            return mid;
+        }
+        if (nums[low] <= nums[mid]) {
+            if (nums[low] <= target && target <= nums[mid]) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        } else {
+            if (nums[mid] <= target && target <= nums[high]) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+    }
+
+
+
+Search in rotated sorted array(duplicate elements)
+(i) Optimal
+	- Same as above but add extra condition while checking sorted part TC: O(N/2)
+	if (nums[low] == nums[mid] && nums[mid] == nums[high]) {
+        low = low + 1;
+        high = high - 1;
+        continue;
+    }
+
+
+
+Minimum in rotated sorted array (unique)
+(i) Optimal
+	- use binary search and eliminate sorted half and chose min of that otherwise chose min from other sorted half. O(logN)
+
+
+
+Find out how many times array has been rotated
+(i) Optimal
+	- same as above problem also keep track of index.
+
+
+Single element in sorted array
+ (i) Brute
+ 	- iterate over array and check left and right element of current element. O(N)
+
+ (ii) Optimal
+ 	- First eliminate corner condition . then low = 1, high = n-2;
+ 	if (n == 1)
+            return nums[0];
+        if (nums[0] != nums[1])
+            return nums[0];
+        if (nums[n - 1] != nums[n - 2])
+            return nums[n - 1];
+
+        int low = 1, high = n - 2;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (nums[mid] != nums[mid - 1] && nums[mid] != nums[mid + 1]) {
+                return nums[mid];
+            }
+            if ((mid & 1 && nums[mid - 1] == nums[mid]) ||
+                (!(mid & 1) && nums[mid] == nums[mid + 1])) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+
+
+
+Find peak element
+(i) Brute 
+	- iterate over array and check one by one. TC: O(N)
+
+
+(ii) Optimal
+	- same as above problem
+	if (n == 1)
+        return 0;
+    if (nums[0] > nums[1])
+        return 0;
+    if (nums[n - 1] > nums[n - 2])
+        return n - 1;
+
+    int low = 1, high = n - 2;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (nums[mid] > nums[mid - 1] && nums[mid] > nums[mid + 1]) {
+            return mid;
+        }
+
+        else if (nums[mid] > nums[mid - 1]) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+
+
+Sqrt of integer
+(i) Optimal
+	- use binary search
+
+
+
+14/04
+Find nth root of an integer m
+(i) Brute
+	- use linear search . O(mLogN)
+
+(ii) Optimal
+	- O(logm)*O(logn)
+	int low=1,high=m;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            int power = pow(mid,n);
+            if(power == m) {
+                return mid;
+            }
+            else if(power>m) {
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+
+
+
+Koko eating bananas
+(i) Brute
+	- iterate over piles check min num TC: O(max(arr)* N)
+
+(ii) Optimal
+	- use binary search O(N * logmax(arr))
+
+	int low = 1, high = *max_element(piles.begin(), piles.end());
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            long long total = Calculatehours(piles, mid);
+            if (total <= h) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+    return low;
+
+
+
+
+
+
+Minimum no. of days to make M bouquets
+
+(i) Optimal
+	- TC: O(n*log(max-min))
+	bool isPossible(vector<int>& arr, int m, int k, int mid) {
+        int count = 0, total = 0;
+        for (auto x : arr) {
+            if (x <= mid) {
+                count++;
+            } else {
+                total += (count / k);
+                count = 0;
+            }
+        }
+        total += (count / k);
+        if (total >= m)
+            return true;
+        return false;
+    }
+	 int n = bloomDay.size();
+        if (n < (1ll*m * k)) {
+            return -1;
+        }
+        int low = *min_element(bloomDay.begin(), bloomDay.end());
+        int high = *max_element(bloomDay.begin(), bloomDay.end());
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (isPossible(bloomDay, m, k, mid)) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return low;
+
+
+
+
+15/04
+Find the smallest divisor given a threshold
+(i) Optimal
+	- log(max)*O(N)
+
+	int calculateSum(vector<int>& nums, int mid) {
+        int sum = 0;
+        for (auto x : nums) {
+            sum += ceil((double)x / (double)mid);
+        }
+        return sum;
+    }
+    int smallestDivisor(vector<int>& nums, int threshold) {
+        int low = 1, high = *max_element(nums.begin(), nums.end());
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int sum = calculateSum(nums, mid);
+            if (sum <= threshold) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return low;
+    }
+
+
+
+(i) Optimal
+	- TC: log(sum-max+1)*O(n)
+ int calculateTotalCost(vector<int>& nums, int mid) {
+        int days = 1;
+        int sum = 0;
+        for (auto x : nums) {
+            sum += x;
+            if (sum > mid) {
+                days++;
+                sum = x;
+            }
+        }
+        return days;
+    }
+    int shipWithinDays(vector<int>& weights, int days) {
+        int low = *max_element(weights.begin(), weights.end()),
+            high = accumulate(weights.begin(), weights.end(), 0);
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int sum = calculateTotalCost(weights, mid);
+            if (sum <= days) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return low;
+    }
+
+
+Find kth missing number
+(i) Brute:
+	- iterate over array and find element greater than k , if not increase k. O(N)
+
+(ii) Optimal
+	- use binary search
+	    int low=0,high=arr.size()-1;
+        while(low<=high) {
+            int mid=(low+high)/2;
+            int missing = arr[mid]-(mid+1);
+            if(missing<k) {
+                low=mid+1;
+            }
+            else {
+                high=mid-1;
+            }
+        }
+        return low+k;
+
+
+
+16/04
+ Book allocation
+ (i) Optimal
+ 	- O(log(sum-max+1) * n)
+ 	int calculateTotalStudents(vector<int> &arr, int mid) {
+        int sum=0;
+        int count = 0;
+        for(auto x:arr) {
+            sum+=x;
+            if(sum>mid) {
+                sum=x;
+                count++;
+            }
+        }
+        count++;
+        return count;
+    }
+    int findPages(vector<int> &arr, int k) {
+        // code here
+        if(arr.size()<k) {
+            return -1;
+        }
+        int low=*max_element(arr.begin(),arr.end()),
+        high=accumulate(arr.begin(),arr.end(),0);
+        
+        while(low<=high) {
+            int mid=(low+high)/2;
+            int totalStudents = calculateTotalStudents(arr,mid);
+            if(totalStudents<=k) {
+                high=mid-1;
+            }
+            else {
+                low=mid+1;
+            }
+        }
+        return low;
+    } 
+
+
+Painters partition/Split array - largest sum
+- same as above problem
+
+
+Median of two sorted arrays
+(i) Brute
+	- merge two array into third as sorted array. O(n+m)
+
+17/04
+(ii) Optimal
+	-  O(logmin(n1,n2))
+	int n1 = nums1.size(), n2 = nums2.size();
+        if (n1 > n2)
+            return findMedianSortedArrays(nums2, nums1);
+
+        int left = (n1 + n2 + 1) / 2;
+        int low = 0, high = n1;
+        while (low <= high) {
+            int mid1 = (low + high) / 2;
+            int mid2 = left - mid1;
+            int l1 = INT_MIN;
+            int l2 = INT_MIN;
+            int r1 = INT_MAX;
+            int r2 = INT_MAX;
+
+            if (mid1 < n1)
+                r1 = nums1[mid1];
+            if (mid2 < n2)
+                r2 = nums2[mid2];
+
+            if (mid1 - 1 >= 0)
+                l1 = nums1[mid1 - 1];
+            if (mid2 - 1 >= 0)
+                l2 = nums2[mid2 - 1];
+
+            if (l1 <= r2 && l2 <= r1) {
+                if ((n1 + n2) & 1) {
+                    return max(l1, l2);
+                } else {
+                    return (double)((max(l1, l2) + min(r1, r2)) / 2.0);
+                }
+            } else if (l1 > r2) {
+                high = mid1 - 1;
+            } else {
+                low = mid1 + 1;
+            }
+        }
+        return -1;
+
+
+
+Kth element of two sorted arrays
+(i) Brute
+	- use another array to sort them and find kth element. TC: O(m+n) SC: O(m+n)
+
+(ii) Better
+	- use two pointer TC: O(m+n) SC:O(1)
+
+(iii) Optimal
+	- same as above problem. change left to k,high->min(k,n1), low-> max(0,k-n2)  O(logmin(n,m))
+
+
+
+
+Find the row with maximum 1's 
+(i) Brute 
+	- use two loops to calculate max. O(N*M)
+
+(ii) Optimal
+	- Use lower bound for each row. O(N*logM)
+
+
+Search in 2D matrix
+(i) Brute
+	- Use two loops and find if it exits. O(N*M)
+
+
+(ii) Better
+	- for each row check if element lies between first and last element then do binary search and check. O(n*logM)
+
+(iii) Optimal
+	- O(log(mn))
+
+	int m = matrix.size();
+        int n = matrix[0].size();
+
+        int low = 0, high = n * m - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int i = mid / n, j = mid % n;
+            if (matrix[i][j] == target) {
+                return true;
+            }
+            if (target < matrix[i][j]) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return false;
+
+
+
+Search in 2D matrix II
+(i) Better
+	- use binary search in every row O(NLogM)
+
+(ii)Optimal
+	- TC: O(n+m)
+	int m = matrix.size();
+        int n = matrix[0].size();
+
+        int low = 0, high = n - 1;
+        while (low < m && high >= 0) {
+            if (matrix[low][high] == target) {
+                return true;
+            }
+            if (target < matrix[low][high]) {
+                high = high - 1;
+            } else {
+                low = low + 1;
+            }
+        }
+        return false;
+
+
+Find peak element II (in 2d matrix)
+(i) Brute
+	- use two loops and find. O(NM)
+
+(ii) Optimal
+	- O(log n * m)
+	int findMax(vector<vector<int>>& arr, int m, int col) {
+        int ans = INT_MIN;
+        int index = -1;
+        for (int i = 0; i < m; i++) {
+            if (arr[i][col] > ans) {
+                ans = arr[i][col];
+                index = i;
+            }
+        }
+        return index;
+    }
+    vector<int> findPeakGrid(vector<vector<int>>& mat) {
+        int m = mat.size();
+        int n = mat[0].size();
+
+        int low = 0, high = n - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int row = findMax(mat, m, mid);
+            int left = mid - 1 >= 0 ? mat[row][mid - 1] : -1;
+            int right = mid + 1 < n ? mat[row][mid + 1] : -1;
+            int x = mat[row][mid];
+            if (x > left && x > right) {
+                return {row, mid};
+            }
+            if (x < left) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return {-1, -1};
+    }
+
+
+
+Median of row wise sorted matrix
+(i) Brute 
+	- convert 2d into 1d array. sort it and find median. O(nm)
+
+(ii) Optimal
+	- log(10^9 * n*logm)
+
+	int calculate(vector<vector<int>> &mat, int mid,int n,int m) {
+        int count=0;
+        for(int i=0;i<n;i++) {
+            count+=(upper_bound(mat[i].begin(),mat[i].end(),mid) - mat[i].begin());
+        }
+        return count;
+    }
+    int median(vector<vector<int>> &mat) {
+        // code here
+
+
+
+
+Recursion
+
+27/04
+
+print all subsequence (power set)
+(i) Optimal
+	- bit manipulation O(n*2^n)
+	vector<vector<int>> ans;
+        int n = 1 << nums.size();
+        for (long long i = 0; i < n; i++) {
+            vector<int> temp;
+            for (long long j = 0; j < nums.size(); j++) {
+                if (i & (1 << j)) {
+                    temp.push_back(nums[j]);
+                }
+            }
+            ans.push_back(temp);
+        }
+        return ans;
+
+(ii) Optimal
+	- Recursion (n*2^n)
+	vector<vector<int>> ans;
+    void solve(int index, vector<int>& nums, int n, vector<int>& temp) {
+        if (index == n) {
+            ans.push_back(temp);
+            return;
+        }
+
+        temp.push_back(nums[index]);
+        solve(index + 1, nums, n, temp);
+        temp.pop_back();
+        solve(index + 1, nums, n, temp);
+    }
+    vector<vector<int>> subsets(vector<int>& nums) {
+        vector<int> temp;
+        solve(0, nums, nums.size(), temp);
+        return ans;
+    }
+
+
+Find all subsequences with sum equals to K
+(i) Optimal
+	- same as above problem , also check sum
+
+
+
+count no. of subsequences with sum==k
+(i) Optimal
+	- same as above problem , check sum and count. also add one condition at top if sum > target then return. 
+
+
+check if there exists subsequence with sum k
+(i) Optimal
+	    
+	bool solve(int index, int sum, vector<int> &nums, int n, int target) {
+        if(sum>target) return false;
+        if(sum==target) return true;
+        if(index==n && sum<target) {
+            return false;
+        }
+        return solve(index+1, sum+nums[index], nums, n, target) || 
+               solve(index+1, sum, nums, n, target);
+        
+    }
+  
+    bool checkSubsequenceSum(int n, vector<int>& arr, int k) {
+        // Code here
+        return solve(0,0,arr,n, k);
+    }
+
+
+29/04
+Combination sum
+(i) Optimal
+	- use recursion TC: O(k*2^k)
+
+
+vector<vector<int>> ans;
+    void solve(int index, int n, vector<int>& nums, ll sum, int target,
+               vector<int>& temp) {
+        if (index == n) {
+            if (sum == target) {
+                ans.push_back(temp);
+            }
+            return;
+        }
+
+        if ((sum + nums[index]) <= target) {
+            temp.push_back(nums[index]);
+            solve(index, n, nums, sum + nums[index], target, temp);
+            temp.pop_back();
+        }
+        solve(index + 1, n, nums, sum, target, temp);
+    }
+
+
+
+
+ Combination sum II
+ (i) Optimal
+ 	- use recursion
+
+ 	class Solution {
+public:
+    vector<vector<int>> ans;
+
+    void solve(int index, int n, vector<int>& nums, long long sum, int target,
+               vector<int>& temp) {
+        if (index == n) {
+            if (sum == target) {
+                ans.push_back(temp);
+            }
+            return;
+        }
+
+        if (sum > target) {
+            return;
+        }
+
+        temp.push_back(nums[index]);
+        solve(index + 1, n, nums, sum + nums[index], target, temp);
+        temp.pop_back();
+
+        int i = index;
+        index++;
+        while(index<n && nums[index] == nums[i]) index++;
+        solve(index, n, nums, sum, target, temp);
+    }
+
+    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
+        vector<int> temp;
+        sort(candidates.begin(), candidates.end());
+        solve(0, candidates.size(), candidates, 0ll, target, temp);
+        return ans;
+    }
+};
+
+
+
+
+Subset Sum I
+(i) Optimal
+
+    vector<int> ans;
+    void solve(int index, int n, vector<int>& nums, int sum) {
+        if(index==n) {
+            ans.push_back(sum);
+            return;
+        }
+        
+        solve(index+1, n, nums, sum+nums[index]);
+        solve(index+1, n, nums, sum);
+    }   
+    vector<int> subsetSums(vector<int>& arr) {
+        // code here
+        solve(0, arr.size(), arr, 0);
+        sort(ans.begin(),ans.end());
+        return ans;
+    }
+
+
+
+Subset II
+(i) Optimal
+	- TC: O(N*2^N)
+	void solve(vector<int>& nums, vector<vector<int>>& ans, vector<int> temp,
+               int index) {
+        ans.push_back(temp);
+
+        for (int i = index; i < nums.size(); i++) {
+            if (i > index && nums[i] == nums[i - 1])
+                continue;
+
+            temp.push_back(nums[i]);
+            solve(nums, ans, temp, i + 1);
+            temp.pop_back();
+        }
+    }
+    vector<vector<int>> subsetsWithDup(vector<int>& nums) {
+        vector<vector<int>> ans;
+        vector<int> temp;
+        sort(nums.begin(), nums.end());
+        solve(nums, ans, temp, 0);
+
+        return ans;
+    }
+
+
+Palindromic partioning
+(i) Optimal
+	- 
+	 vector<vector<string>> ans;
+
+    bool isPalindrome(string s, int i, int j) {
+        while (i < j) {
+            if (s[i] != s[j]) {
+                return false;
+            }
+            i++;
+            j--;
+        }
+        return true;
+    }
+
+    void solve(string s, vector<string>& temp, int index, int n) {
+        if (index == n) {
+            ans.push_back(temp);
+            return;
+        }
+
+        for (int i = index; i < n; i++) {
+            if (isPalindrome(s, index, i)) {
+                temp.push_back(s.substr(index, i - index + 1));
+                solve(s, temp, i + 1, n);
+                temp.pop_back();
+            }
+        }
+    }
+    vector<vector<string>> partition(string s) {
+        if (s.size()==1) {
+            return {{s}};
+        }
+        vector<string> temp;
+        solve(s, temp, 0, s.size());
+        return ans;
+    }
+
+
+
+Print all permutation of array
+(i) Optimal
+	- 
+
+	vector<vector<int>> ans;
+    void solve(vector<int>& nums, int n, int index) {
+        if (index == n) {
+            ans.push_back(nums);
+            return;
+        }
+
+        for (int i = index; i < n; i++) {
+            swap(nums[i], nums[index]);
+            solve(nums, n, index + 1);
+            swap(nums[i], nums[index]);
+        }
+    }
+
+    vector<vector<int>> permute(vector<int>& nums) {
+        int n = nums.size();
+        solve(nums, n, 0);
+        return ans;
+    }
+
+
+30/04
+N queens
+(i) Optimal
+- vector<vector<string>> ans;
+    bool isValid(int row, int col, int n, vector<string>& board) {
+        int originalRow = row;
+        int originalCol = col;
+        while (row >= 0 && col >= 0) {
+            if (board[row][col] == 'Q')
+                return false;
+            row--;
+            col--;
+        }
+
+        row = originalRow;
+        col = originalCol;
+
+        while (col >= 0) {
+            if (board[row][col] == 'Q')
+                return false;
+            col--;
+        }
+
+        row = originalRow;
+        col = originalCol;
+        while (row < n && col >= 0) {
+            if (board[row][col] == 'Q')
+                return false;
+            row++;
+            col--;
+        }
+        return true;
+        
+    }
+    void solve(int col, int n, vector<string>& board) {
+        if (col == n) {
+            ans.push_back(board);
+            return;
+        }
+        for (int i = 0; i < n; i++) {
+            if (isValid(i, col, n, board)) {
+                board[i][col] = 'Q';
+                solve(col + 1, n, board);
+                board[i][col] = '.';
+            }
+        }
+    }
+    vector<vector<string>> solveNQueens(int n) {
+        vector<string> board(n);
+        string s(n, '.');
+        for (int i = 0; i < n; i++) {
+            board[i] = s;
+        }
+        solve(0, n, board);
+        return ans;
+    }
+
+
+    	another solution
+
+void solve(int col, int n, vector<string>& board, vector<int>& leftrow,
+               vector<int>& upperDiagonal, vector<int>& lowerDiagonal) {
+        if (col == n) {
+            ans.push_back(board);
+            return;
+        }
+        for (int i = 0; i < n; i++) {
+            // if (isValid(i, col, n, board)) {
+            //     board[i][col] = 'Q';
+            //     solve(col + 1, n, board);
+            //     board[i][col] = '.';
+            // }
+            if (leftrow[i] == 0 && upperDiagonal[n - 1 + col - i] == 0 &&
+                lowerDiagonal[i + col] == 0) {
+                leftrow[i] = 1;
+                lowerDiagonal[i + col] = 1;
+                upperDiagonal[n - 1 + col - i] = 1;
+                board[i][col] = 'Q';
+                solve(col + 1, n, board, leftrow, upperDiagonal, lowerDiagonal);
+                board[i][col] = '.';
+                leftrow[i] = 0;
+                lowerDiagonal[i + col] = 0;
+                upperDiagonal[n - 1 + col - i] = 0;
+            }
+        }
+    }
+    vector<vector<string>> solveNQueens(int n) {
+        vector<string> board(n);
+        string s(n, '.');
+        for (int i = 0; i < n; i++) {
+            board[i] = s;
+        }
+        vector<int> leftRow(n, 0), upperDiagonal(2 * n - 1),
+            lowerDiagonal(2 * n - 1);
+        solve(0, n, board, leftRow, upperDiagonal, lowerDiagonal);
+        return ans;
+    }
+
+
+
+
+01/05
+Sudoku solver
+(i) Optimal
+- bool isValid(vector<vector<char>>& board, int row, int col, char c) {
+        for (int i = 0; i < 9; i++) {
+            if (board[i][col] == c)
+                return false;
+            if (board[row][i] == c)
+                return false;
+            if (board[3 * (row / 3) + i / 3][3 * (col / 3) + (i % 3)] == c)
+                return false;
+        }
+        return true;
+    }
+
+    bool solve(vector<vector<char>>& board) {
+        for (int i = 0; i < board.size(); i++) {
+            for (int j = 0; j < board[i].size(); j++) {
+                if (board[i][j] == '.') {
+                    for (char c = '1'; c <= '9'; c++) {
+                        if (isValid(board, i, j, c)) {
+                            board[i][j] = c;
+
+                            if (solve(board) == true) {
+                                return true;
+                            } else {
+                                board[i][j] = '.';
+                            }
+                        }
+                    }
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    void solveSudoku(vector<vector<char>>& board) { solve(board); }
+
+
+Rat in maze 
+(i) Optimal
+- 4^(n*m)
+
+
+13/07
+Kth permutation subsequence
+TC: O(N^2)
+SC: O(N)
+
+string getPermutation(int n, int k) {
+        int fact = 1;
+
+        vector<int> nums;
+
+        for (int i = 1; i < n; i++) {
+            fact = fact * i;
+            nums.push_back(i);
+        }
+        nums.push_back(n);
+
+        k = k - 1;
+        string ans = "";
+
+        while (true) {
+            ans += to_string(nums[k / fact]);
+            nums.erase(nums.begin() + k / fact);
+            if (nums.size() == 0)
+                break;
+            k = k % fact;
+
+            fact = fact / nums.size();
+        }
+        return ans;
+    }
+
+
+
+The celebrity problem
+    int celebrity(vector<vector<int> >& mat) {
+        // code here
+        int n = mat.size();
+        int top=0, down = n-1;
+        
+        while(top<down) {
+            if(mat[top][down]==1) {
+                top++;
+            }
+            else if(mat[down][top]==1) {
+                down--;
+            }
+            else {
+                top++;
+                down--;
+            }
+        }
+        if(top>down) return -1;
+        for(int i=0;i<n;i++) {
+            if(i==top) continue;
+            if(!(mat[top][i]==0 &&mat[i][top]==1)) {
+                return -1;
+            }
+        }
+        return top;
+    }
+
+
+
+Bit manipuation
+03/05
+
+swap numbers
+(i) Brute:
+- use third variable
+
+(ii) Optimal
+	- XOR
+	a=a^b;
+	b=a^b;
+	a=a^b;
+
+
+check if ith bit is set or not
+(i) Brute:
+	- convert to binary. run loop from backwards and check it is set or not.
+
+(ii) Optimal
+	- using shift operators.
+	int mid = 1<<k;
+    return (mid&n) != 0;
+    	or
+    int mid = n>>k;
+    return (mid&1) != 0;
+
+
+
+
+Set ith bit:
+(i) Optimal
+	- using shift operator
+	int mid = 1<<k;
+    return n | mid;
+
+
+clear ith bit:
+(i) Optimal
+	- using Not and shift operator
+	int mid = ~(1<<k);
+    int ans = n&mid;
+
+
+Toggle ith bit
+(i) Optimal
+	- using xor operator
+	int mid = 1<<k;
+	return mid^n;
+
+
+remove last set bit (rightmost)
+(i) Optimal
+	-  and operator
+	return n&n-1;
+
+
+check if number is power of 2 or not
+(i) Optimal
+	if(n<=0) return false;
+    return (n&n-1) == 0;
+
+
+count the number of set bits
+(i) Optimal
+	- __builtinpopCount() in c++
+
+
+count number of bit to convert A to B
+(i) Optimal
+	-         
+	int x = start^goal;
+    return __builtin_popcount(x);
+
+
+
+04/05
+
+find xor of numbers in given range
+(i) Optimal
+- Find xor of [1,l-1] and [1,r] then xor both 
+	int xorFrom1ToN(int n) {
+        if(n%4==1) return 1;
+        else if(n%4==2) return n+1;
+        else if(n%4==3) return 0;
+        else return n;
+    }
+    int findXOR(int l, int r) {
+        // complete the function here
+        return xorFrom1ToN(l-1) ^ xorFrom1ToN(r);
+    }
+
+
+
+Divide two integers
+(i) Optimal
+	- TC: (logN)^2
+
+	        if (dividend == divisor)
+            return 1;
+
+        if (dividend == INT_MIN && divisor == -1)
+            return INT_MAX;
+        if (divisor == 1)
+            return dividend;
+
+        bool isPositive = true;
+        if ((dividend >= 0 && divisor < 0) || (dividend <= 0 && divisor > 0))
+            isPositive = false;
+
+        long n = labs(dividend);
+        long q = labs(divisor);
+
+        long ans = 0;
+        while (n >= q) {
+            long count = 0;
+            while (n >= (q << (count + 1)))
+                count++;
+            ans += (1 << count);
+            n = n - (q << count);
+        }
+        if (ans == (1 << 31) && isPositive)
+            return INT_MAX;
+        if (ans == (1 << 31) && !isPositive)
+            return INT_MIN;
+
+        return isPositive ? ans : (-ans);
+
+
+
+Single number
+(i) brute 
+	- use map to store count of element
+
+(ii) Optimal
+	- return xor of all elements.
+	int ans = 0;
+        for (auto x : nums) {
+            ans = ans ^ x;
+        }
+
+
+
+Single numer III
+(i) Optimal
+	- O(2N) SC: O(1)
+	    long long xorOfALL = 0;
+        for(long long i=0;i<N;i++) {
+            xorOfALL = xorOfALL ^ Arr[i];
+        }
+        
+        long long rightMost = (xorOfALL & xorOfALL-1) ^ xorOfALL;
+        long long b1 = 0, b2=0;
+        for(long long i = 0 ;i<N;i++) {
+            if(Arr[i] & rightMost) 
+                b1 = b1^Arr[i];
+            else 
+             b2 = b2^Arr[i];
+        }
+        if(b1 >= b2) 
+            return {b1,b2};
+            
+        return {b2,b1};
+
+
+print all divisor of number
+(i) Optimal
+	- run loop till square root of n
+	for(int i=1; i*i<=n;i++) {
+		if(n%i == 0) {
+			ans.add(i);
+			if(n/i != i) 
+				ans.add(n/i);
+		}
+	}
+
+
+
+
+Print prime factors of number
+(i) Optimal
+	- TC: O(N * logN) 
+	vector<int> ans;
+        int n = N;
+        for(int i=2;i<=n;i++) {
+            if(n%i == 0) {
+                ans.push_back(i);
+                while(n%i == 0) {
+                    n=n/i;
+                }
+            }
+        }
+        return ans;
+
+
+        Or
+        TC: O(sqrt(N) * logN)
+    vector<int> ans;
+        int n = N;
+        for(int i=2;i*i<=n;i++) {
+            if(n%i == 0) {
+                ans.push_back(i);
+                while(n%i == 0) {
+                    n=n/i;
+                }
+            }
+        }
+        if(n!=1) ans.push_back(n);
+        return ans;
+
+
+
+count primes less than n
+(i) Optimal
+- sieve of erosthenes
+if (n < 2)
+            return 0;
+        vector<int> primes(n + 1, 1);
+        primes[0] = 0;
+        primes[1] = 0;
+        for (int i = 2; i * i < n; i++) {
+            if (primes[i]) {
+                for (int j = i * i; j < n; j += i) {
+                    primes[j] = 0;
+                }
+            }
+        }
+        return count(primes.begin(), primes.end(), 1) - 1;
+
+
+
+05/05
+Stack/Queue
+
+Stack using arrays
+- 
+class stack {
+	top=-1;
+	int st[1000];
+
+	push(int x) {
+		top++;
+		st[top] = x;
+	}
+
+	int top() {
+		if(top == -1) throw err;
+		return st[top];
+	}
+
+	pop() {
+		if(top==-1) throw error;
+		top--;
+	}
+}
+
+
+
+Stack using LL
+-
+    void push(int x) {
+        // code here
+        StackNode *temp = new StackNode(x);
+        temp->next=top;
+        top=temp;
+    }
+
+    int pop() {
+        if(top == NULL) return -1;
+        StackNode *temp = top;
+        top=top->next;
+        return temp->data;
+        // code here
+    }
+
+
+
+Queue using LL
+-
+void MyQueue::push(int x) {
+    // Your Code
+    QueueNode *temp = new QueueNode(x);
+    if(front==NULL) {
+        rear=temp;
+        front=temp;
+        return;
+    }
+    rear->next = temp;
+    rear=temp;
+
+}
+
+// Function to pop front element from the queue.
+int MyQueue ::pop() {
+    // Your Code
+    if(front==NULL) return -1;
+    
+    QueueNode *temp = front;
+    front = front->next;
+    if (front == nullptr) rear = nullptr;
+    return temp->data;
+}
+
+
+
+
+Stack using queue
+- 
+
+
+queue using stack
+-
+stack<int> st1;
+    stack<int> st2;
+    MyQueue() {}
+
+    void push(int x) {
+        while (st1.size()) {
+            st2.push(st1.top());
+            st1.pop();
+        }
+        st1.push(x);
+        while (st2.size()) {
+            st1.push(st2.top());
+            st2.pop();
+        }
+    }
+
+    int pop() {
+        int x = st1.top();
+        st1.pop();
+        return x;
+    }
+
+    int peek() { return st1.top(); }
+
+    bool empty() { return st1.size() == 0; }
+
+
+
+
+
+
+Min stack
+(i) Brute
+	- 
+	stack<pair<int, int>> st;
+    MinStack() {}
+
+    void push(int val) {
+        if (st.size()) {
+            st.push({val, min(val, st.top().second)});
+        } else {
+            st.push({val, val});
+        }
+    }
+
+    void pop() { st.pop(); }
+
+    int top() { return st.top().first; }
+
+    int getMin() { return st.top().second; }
+
+
+
+(ii) Optimal
+	- 
+
+
+
+06/05
+Infix to postfix using stack 
+(i) Optimal
+	- O(N) + O(N)
+
+int priority(char s) {
+        if(s == '^') return 3;
+        if(s == '*' || s =='/') return 2;
+        if(s == '+' || s== '-') return 1;
+        return -1;
+    }
+    string infixToPostfix(string& s) {
+        // code here
+        stack<char> st;
+        int i=0;
+        string ans = "";
+        while(i<s.size()) {
+            if((s[i] >= 'A' && s[i]<= 'Z') || (s[i] >= 'a' && s[i]<='z') || (
+                s[i] >= '0' && s[i] <= '9')) {
+                    ans+=s[i];
+                }
+            else if(s[i] == '(') {
+                st.push(s[i]);
+            }
+            else if(s[i] == ')') {
+                while(!st.empty() && st.top() != '(') {
+                    ans+=st.top();
+                    st.pop();
+                }
+                st.pop();
+            }
+            else {
+                while(!st.empty() && (priority(s[i]) <= priority(st.top()))) {
+                    ans+=st.top();
+                    st.pop();
+                }
+                st.push(s[i]);
+            }
+            i++;
+        }
+        while(!st.empty()) {
+            ans+=st.top();
+            st.pop();
+        }
+        return ans;
+    }
+
+
+Infix to prefix
+(i) Optimal
+	- reverse infix
+	- infix to postfix
+	- reverse answer
+
+
+
+
+Postfix to infix
+(i) Optimal
+- 
+int i=0;
+        stack<string> st;
+        while(i<exp.size()) {
+            if((exp[i] >= 'A' && exp[i]<= 'Z') || (exp[i] >= 'a' && exp[i]<='z') || (
+                exp[i] >= '0' && exp[i] <= '9')) {
+                    string put = "";
+                    put+= exp[i];
+                    // cout<<"put"<<put<<endl;
+                    st.push(put);
+                }
+            else {
+                string top1 = st.top(); st.pop();
+                string top2 = st.top(); st.pop();
+                string s = '(' + top2 + exp[i] + top1 + ')';
+                st.push(s);
+            }
+            i++;
+        }
+        return st.top();
+
+
+
+
+prefix to infix
+(i) Optimal
+	- traverse from reverse
+int i=pre_exp.size()-1;
+        stack<string> st;
+        while(i>=0) {
+            if((pre_exp[i] >= 'A' && pre_exp[i]<= 'Z') || (pre_exp[i] >= 'a' && pre_exp[i]<='z') || (
+                pre_exp[i] >= '0' && pre_exp[i] <= '9')) {
+                    string put="";
+                    put+=pre_exp[i];
+                st.push(put);
+            }
+            else {
+                string top1 = st.top(); st.pop();
+                string top2 = st.top(); st.pop();
+                
+                string s = '(' + top1 + pre_exp[i] + top2 + ')';
+                st.push(s);
+            }
+            i--;
+        }
+        return st.top();
+
+
+
+
+postfix to prefix
+ int i=0;
+        stack<string> st;
+        while(i<post_exp.size()) {
+            if((post_exp[i] >= 'A' && post_exp[i]<= 'Z') || (post_exp[i] >= 'a' && post_exp[i]<='z') || (
+                post_exp[i] >= '0' && post_exp[i] <= '9')) {
+                    string put = "";
+                    put+= post_exp[i];
+                    // cout<<"put"<<put<<endl;
+                    st.push(put);
+                }
+            else {
+                string top1 = st.top(); st.pop();
+                string top2 = st.top(); st.pop();
+                string s = post_exp[i] + top2 + top1;
+                st.push(s);
+            }
+            i++;
+        }
+        return st.top();
+
+
+
+7/5
+Next greater element I
+(i) Brute
+	- traverse using two loops
+	- TC: O(N^2)
+
+(ii) Optimal
+	- TC: O(N)
+int n = arr.size();
+        vector<int> ans(n);
+        stack<int> st;
+        for(int i=n-1;i>=0;i--) {
+            while(!st.empty() && st.top()<=arr[i]) {
+                st.pop();
+            }
+            if(st.empty()) { ans[i] = -1; }
+            else {
+            ans[i] = st.top(); }
+            st.push(arr[i]);
+        }
+        return ans;
+
+
+
+Next greater element II
+(i) Brute
+	- TC: O(N^2)
+	int n = nums.size();
+        vector<int> ans(n);
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < i + n; j++) {
+                int index = j % n;
+                if (nums[index] > nums[i]) {
+                    ans[i] = nums[index];
+                    break;
+                }
+                ans[i] = -1;
+            }
+        }
+        return ans;
+
+
+(ii) Optimal
+-
+stack<int> st;
+        for (int i = 2 * n - 1; i >= 0; i--) {
+            int index = i % n;
+            while (!st.empty() && (st.top() <= nums[index])) {
+                st.pop();
+            }
+            if (i < n) {
+                ans[index] = st.empty() ? -1 : st.top();
+            }
+            st.push(nums[index]);
+        }
+        return ans;
+
+
+
+Trapping rainwater
+(i) Brute
+	- calculate prefixMax and suffixMax, traverse through array and calculate for every element : x< leftmaxt[i] && x< rightmax[i]. then ans+= min(leftMax,rightMax) - x.
+	TC: O(3N)
+	SC: O(2N)
+
+
+(ii) Optimal
+	- 
+int n = height.size();
+        int leftMax = 0, rightMax = 0, total = 0, l = 0, r = n - 1;
+        while (l < r) {
+            if (height[l] <= height[r]) {
+                if (leftMax > height[l]) {
+                    total += leftMax - height[l];
+                } else {
+                    leftMax = height[l];
+                }
+                l++;
+            } else {
+                if (rightMax > height[r]) {
+                    total += rightMax - height[r];
+                } else {
+                    rightMax = height[r];
+                }
+                r--;
+            }
+        }
+        return total;
+
+
+
+
+Sum of subarray minimum
+(i) Brute
+	- TC: O(N^2)
+	iterate over all subarray and find minimum and add it.
+
+
+(ii) Optimal
+	- use nse(next smaller element) and previous smaller element(pse)
+	Tc: O(2N + 2N + N)
+	SC: O(5N)
+vector<int> findNse(vector<int>& arr, int n) {
+        vector<int> ans(n);
+        stack<int> st;
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.empty() && arr[st.top()] >= arr[i]) {
+                st.pop();
+            }
+            ans[i] = st.empty() ? n : st.top();
+            st.push(i);
+        }
+        return ans;
+    }
+    vector<int> findPsee(vector<int>& arr, int n) {
+        vector<int> ans(n);
+        stack<int> st;
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && arr[st.top()] > arr[i]) {
+                st.pop();
+            }
+            ans[i] = st.empty() ? -1 : st.top();
+            st.push(i);
+        }
+        return ans;
+    }
+    int sumSubarrayMins(vector<int>& arr) {
+        int total = 0, mod = (int)1e9 + 7;
+        int n = arr.size();
+        vector<int> nse = findNse(arr, n);
+        vector<int> pse = findPsee(arr, n);
+        for (int i = 0; i < n; i++) {
+            int left = i - pse[i];
+            int right = nse[i] - i;
+            total = (total + (left * right * 1ll * arr[i]) % mod) % mod;
+        }
+        return total;
+    }
+
+
+
+Aesteroid collisions
+(i) Optimal
+	- TC: O(2N) 
+vector<int> ans;
+        int n = asteroids.size();
+        for (int i = 0; i < n; i++) {
+            if (asteroids[i] > 0)
+                ans.push_back(asteroids[i]);
+            else {
+                while (ans.size() && ans.back() > 0 &&
+                       ans.back() < abs(asteroids[i])) {
+                    ans.pop_back();
+                }
+                if (ans.size() && ans.back() == abs(asteroids[i])) {
+                    ans.pop_back();
+                } else if (!ans.size() || ans.back() < 0) {
+                    ans.push_back(asteroids[i]);
+                }
+            }
+        }
+        return ans;
+
+
+
+
+
+sum of subarray ranges
+(i) Brute
+	- generate subarray and calculate min and max diff.
+	O(N^2)
+
+(ii) Optimal
+	- sumofsubarrayMax - sumOfsubarrayMin
+
+vector<int> findNse(vector<int>& arr, int n) {
+        vector<int> ans(n, n);
+        stack<int> st;
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && arr[st.top()] > arr[i]) {
+                ans[st.top()] = i;
+                st.pop();
+            }
+            st.push(i);
+        }
+        return ans;
+    }
+    vector<int> findPse(vector<int>& arr, int n) {
+        vector<int> ans(n, -1);
+        stack<int> st;
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.empty() && arr[st.top()] >= arr[i]) {
+                ans[st.top()] = i;
+                st.pop();
+            }
+            st.push(i);
+        }
+        return ans;
+    }
+
+    long long sumSubarrayMins(vector<int>& arr) {
+        long long total = 0;
+        int n = arr.size();
+        vector<int> nse = findNse(arr, n);
+        vector<int> pse = findPse(arr, n);
+        for (int i = 0; i < n; i++) {
+            long long left = i - pse[i];
+            long long right = nse[i] - i;
+            total = total + (long long)arr[i] * left * right;
+        }
+        return total;
+    }
+
+    vector<int> findNge(vector<int>& arr, int n) {
+        vector<int> ans(n, n);
+        stack<int> st;
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && arr[st.top()] < arr[i]) {
+                ans[st.top()] = i;
+                st.pop();
+            }
+            st.push(i);
+        }
+        return ans;
+    }
+
+    vector<int> findPge(vector<int>& arr, int n) {
+        vector<int> ans(n, -1);
+        stack<int> st;
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.empty() && arr[st.top()] <= arr[i]) {
+                ans[st.top()] = i;
+                st.pop();
+            }
+            st.push(i);
+        }
+        return ans;
+    }
+
+    long long sumSubarrayMaxs(vector<int>& arr) {
+        int n = arr.size();
+        long long total = 0;
+
+        vector<int> nge = findNge(arr, n);
+        vector<int> pge = findPge(arr, n);
+        for (int i = 0; i < n; i++) {
+            long long left = i - pge[i];
+            long long right = nge[i] - i;
+            total = total + (long long)arr[i] * left * right;
+        }
+        return total;
+    }
+    long long subArrayRanges(vector<int>& nums) {
+        return sumSubarrayMaxs(nums) - sumSubarrayMins(nums);
+    }
+
+
+
+Remove k digits
+(i) Optimal
+	- TC: O(3N) + O(k)
+stack<char> st;
+        int n = num.size();
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && k > 0 &&
+                   ((st.top() - '0') > (num[i] - '0'))) {
+                st.pop();
+                k--;
+            }
+            st.push(num[i]);
+        }
+        while (k > 0) {
+            st.pop();
+            k--;
+        }
+        if (st.empty())
+            return "0";
+
+        string ans = "";
+        while (!st.empty()) {
+            ans += st.top();
+            st.pop();
+        }
+        while (ans.size() && ans.back() == '0')
+            ans.pop_back();
+
+        reverse(ans.begin(),ans.end());
+        if(ans.empty()) return "0";
+        return ans;
+
+
+
+ Largest rectangle in histogram
+ (i) Brute
+ 	- find nse,pse and traverse through array and calculte area = max(area, arr[i]*(nse-pse-1));
+ 	TC: O(5N)
+ 	sc: (2N) + (2N)
+
+ (ii) Optimal
+ 	- TC: O(N) + O(N)
+ 	SC: O(N)
+
+         stack<int> st;
+        int maxArea = 0;
+        int n = heights.size();
+        int nse, pse, element;
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && heights[st.top()] > heights[i]) {
+                element = st.top();
+                st.pop();
+                nse = i;
+                pse = st.empty() ? -1 : st.top();
+                maxArea = max(maxArea, heights[element] * (nse - pse - 1));
+            }
+            st.push(i);
+        }
+        while (!st.empty()) {
+            nse = n;
+            element = st.top();
+            st.pop();
+            pse = st.empty() ? -1 : st.top();
+            maxArea = max(maxArea, heights[element] * (nse - pse - 1));
+        }
+        return maxArea;
+
+
+
+Maximum ractangle
+(i) Optimal
+	- TC: O(mn) + O(N*2m) 
+	SC: O(nm) + O(N)
+	
+
+int calaculateMaxArea(vector<int> &heights) {
+        stack<int> st;
+        int maxArea = 0;
+        int n = heights.size();
+        int nse, pse, element;
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && heights[st.top()] > heights[i]) {
+                element = st.top();
+                st.pop();
+                nse = i;
+                pse = st.empty() ? -1 : st.top();
+                maxArea = max(maxArea, heights[element] * (nse - pse - 1));
+            }
+            st.push(i);
+        }
+        while (!st.empty()) {
+            nse = n;
+            element = st.top();
+            st.pop();
+            pse = st.empty() ? -1 : st.top();
+            maxArea = max(maxArea, heights[element] * (nse - pse - 1));
+        }
+        return maxArea;
+    }
+    int maximalRectangle(vector<vector<char>>& matrix) {
+        int n = matrix.size(), m = matrix[0].size();
+        vector<vector<int>> prefix_sum(n,vector<int>(m, 0));
+        for (int j = 0; j < m; j++) {
+            int sum = 0;
+            for (int i = 0; i < n; i++) {
+                sum += (matrix[i][j]) - '0';
+                if (matrix[i][j] == '0')
+                    sum = 0;
+                prefix_sum[i][j] = sum;
+            }
+        }
+
+        int maxArea = 0;
+        for(int i=0;i<n;i++) {
+            maxArea = max(maxArea, calaculateMaxArea(prefix_sum[i]));
+        }
+        return maxArea;
+    }
+
+
+
+12/05
+Sliding window maximum
+(i) Brute
+	- use nested loops
+	TC: O(N-k) * K
+	SC: O(N-k)
+
+(ii) Optimal
+	- O(2N)
+	SC: O(k) + O(N-k)
+int n = nums.size();
+        vector<int> ans;
+        deque<int> dq;
+
+        for (int i = 0; i < n; i++) {
+            if (!dq.empty() && dq.front() <= i - k) {
+                dq.pop_front();
+            }
+            while (!dq.empty() && nums[dq.back()] <= nums[i]) {
+                dq.pop_back();
+            }
+            dq.push_back(i);
+
+            if (i >= k - 1)
+                ans.push_back(nums[dq.front()]);
+        }
+        return ans;
+
+
+
+Stock span problem
+(i) Brute
+	- use two loops(insert element in list and traverse backwards and count)
+	TC: O(No of days)
+
+
+(ii) Optimal:
+	- TC: O(2N)
+	SC: O(N) 
+int index = -1;
+    stack<pair<int, int>> st;
+    StockSpanner() {
+        index = -1;
+        st = stack<pair<int,int>>();
+    }
+
+    int next(int price) {
+        index++;
+        while (!st.empty() && st.top().first <= price) {
+            st.pop();
+        }
+        int ans = index - (st.empty() ? -1 : st.top().second);
+        st.push({price, index});
+        return ans;
+    }
+
+
+
+Implement LRU cache
+(i) Optimal
+- 
+class LRUCache {
+public:
+    struct Node {
+        int key;
+        int val;
+        Node* prev;
+        Node* next;
+
+        Node(int x, int y) {
+            key = x;
+            val = y;
+            prev = NULL;
+            next = NULL;
+        }
+    };
+    map<int, Node*> mp;
+    int cap;
+    Node *head, *tail;
+    LRUCache(int capacity) {
+        cap = capacity;
+        mp.clear();
+        head = new Node(-1, -1);
+        tail = new Node(-1, -1);
+        head->next = tail;
+        tail->prev = head;
+    }
+
+    void deleteNode(Node* node) {
+        Node* prevNode = node->prev;
+        Node* afterNode = node->next;
+
+        prevNode->next = afterNode;
+        afterNode->prev = prevNode;
+    }
+    void insertAfterHead(Node* node) {
+        Node* currentAfterHead = head->next;
+        node->next = currentAfterHead;
+        node->prev = head;
+        head->next = node;
+        currentAfterHead->prev = node;
+    }
+    int get(int key) {
+        if (mp.find(key) != mp.end()) {
+            Node* node = mp[key];
+            int ans = node->val;
+            mp.erase(key);
+            deleteNode(node);
+            insertAfterHead(node);
+            mp[key] = head->next;
+            return ans;
+        }
+        return -1;
+    }
+
+    void put(int key, int value) {
+        if (mp.find(key) != mp.end()) {
+            Node* node = mp[key];
+            mp.erase(key);
+            deleteNode(node);
+        }
+
+        if (mp.size() == cap) {
+            Node* node = tail->prev;
+            mp.erase(node->key);
+            deleteNode(node);
+        }
+
+        Node* node = new Node(key, value);
+        insertAfterHead(node);
+        mp[key] = head->next;
+    }
+};
+
+/**
+ * Your LRUCache object will be instantiated and called as such:
+ * LRUCache* obj = new LRUCache(capacity);
+ * int param_1 = obj->get(key);
+ * obj->put(key,value);
+ */
+
+
+
+14/05
+Longest Substring Without Repeating characters
+(i) Brute
+-  TC: O(N^2)
+int n = s.size();
+        int maxi = 0;
+        for (int i = 0; i < n; i++) {
+            vector<int> visited(255, 0);
+            for (int j = i; j < n; j++) {
+                if (visited[s[j]] == 1)
+                    break;
+                visited[s[j]] = 1;
+                maxi = max(maxi, j - i + 1);
+            }
+        }
+        return maxi;
+
+
+
+(ii) Optimal
+	-
+ int l = 0, r = 0;
+        vector<int> mp(256,-1);
+        while (l < n && r < n) {
+            if (mp[s[r]] != -1 && mp[s[r]] >= l) {
+                l = mp[s[r]] + 1;
+                maxi = max(maxi, r - l + 1);
+                mp[s[r]] = r;
+                r++;
+            } else {
+                mp[s[r]] = r;
+                maxi = max(maxi, r - l + 1);
+                r++;
+            }
+        }
+        return maxi; 
+
+
+Max consecutive Ones III
+(i) Brute
+	- O(2N)
+int maxi = 0;
+        int n = nums.size();
+        int l = 0, r = 0;
+        int zeros = 0;
+        while (r < n) {
+            if (nums[r] == 0)
+                zeros++;
+            while (zeros > k) {
+                if (nums[l] == 0) {
+                    zeros--;
+                }
+                l++;
+            }
+            if (zeros <= k)
+                maxi = max(maxi, r - l + 1);
+            r++;
+        }
+        return maxi;
+
+
+(ii) Optimal
+	- O(N)
+
+int maxi = 0;
+        int n = nums.size();
+        int l = 0, r = 0;
+        int zeros = 0;
+        while (r < n) {
+            if (nums[r] == 0)
+                zeros++;
+            if (zeros > k) {
+                if (nums[l] == 0) {
+                    zeros--;
+                }
+                l++;
+            }
+            if (zeros <= k)
+                maxi = max(maxi, r - l + 1);
+            r++;
+        }
+        return maxi;
+
+
+Longest Repeating Character Replacement
+ (i) Brute
+ - O(N^2)
+ int maxi = 0;
+        int n=s.size();
+        for (int i = 0; i < n; i++) {
+            vector<int> mp(26, 0); int maxfreq = 0;
+            for (int j = i; j < n; j++) {
+                mp[s[j] - 'A']++;
+                maxfreq = max(maxfreq, mp[s[j] - 'A']);
+                int changes = (j - i + 1) - maxfreq;
+                if (changes <= k)
+                    maxi = max(maxi, j - i + 1);
+            }
+        }
+        return maxi;
+
+
+(ii) Optimal
+	- O(N)
+int maxi = 0;
+        int n = s.size();
+        int l = 0, r = 0;
+        vector<int> mp(26, 0);
+        int maxfreq = 0;
+        while (r < n) {
+            mp[s[r] - 'A']++;
+            maxfreq = max(maxfreq, mp[s[r] - 'A']);
+            if ((r - l + 1) - maxfreq > k) {
+                mp[s[l] - 'A']--;
+                l++;
+            }
+            int changes = (r - l + 1) - maxfreq;
+            if (changes <= k)
+                maxi = max(maxi, r - l + 1);
+            r++;
+        }
+        return maxi;
+
+
+Binary Subarrays With Sum 
+(i) Optimal
+- O(2* 2N)
+int solve(vector<int>& nums, int goal) {
+        if (goal < 0)
+            return 0;
+        int n = nums.size();
+        int sum = 0, l = 0, r = 0, count = 0;
+        while (r < n) {
+            sum += nums[r];
+            while (sum > goal) {
+                sum -= nums[l];
+                l++;
+            }
+            count += (r - l + 1);
+            r++;
+        }
+        return count;
+    }
+    int numSubarraysWithSum(vector<int>& nums, int goal) {
+        return solve(nums, goal) - solve(nums, goal - 1);
+    }
+
+
+
+
+Count number of nice subarray
+(i) Optimal
+	- 
+int solve(vector<int>& nums, int goal) {
+        if (goal < 0)
+            return 0;
+        int n = nums.size();
+        int sum = 0, l = 0, r = 0, count = 0;
+        while (r < n) {
+            sum += nums[r] % 2;
+            while (sum > goal) {
+                sum -= nums[l] % 2;
+                l++;
+            }
+            count += (r - l + 1);
+            r++;
+        }
+        return count;
+    }
+    int numberOfSubarrays(vector<int>& nums, int k) {
+        return solve(nums, k) - solve(nums, k - 1);
+    }
+   
+
+Number of substrings containing all three chractres
+(i) Brute
+	- iterate over all subarray
+	TC: O(N^2)
+
+(ii) Better
+	- break from when we find valid solution and add count += (n-j);
+
+(ii) Optimal
+	- 
+int n = s.size();
+        vector<int> lastSeen(3, -1);
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            lastSeen[s[i] - 'a'] = i;
+            count += (1 + min({lastSeen[0], lastSeen[1], lastSeen[2]}));
+        }
+        return count;
+
+
+
+
+Maximum Points You Can Obtain from Cards 
+(i) Optimal
+	- 
+        int n = cardPoints.size();
+        int leftSum = 0, rightSum = 0;
+        for (int i = 0; i < k; i++)
+            leftSum += cardPoints[i];
+        int maxSum = leftSum;
+
+        int right = n - 1;
+        for (int i = k - 1; i >= 0; i--) {
+            leftSum -= cardPoints[i];
+            rightSum += cardPoints[right];
+            right--;
+            maxSum = max(maxSum, leftSum + rightSum);
+        }
+        return maxSum;
+
+
+20/05
+subarray with k different intergers
+(i) Brute
+	- TC: O(N^2)
+int n = nums.size();
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            map<int, int> mp;
+            for (int j = i; j < n; j++) {
+                mp[nums[j]]++;
+                if (mp.size() == k)
+                    count++;
+            }
+        }
+        return count;
+
+
+
+(ii) Optimal
+	- TC: 2* O(2N) SC: O(N)
+
+int solve(vector<int>& nums, int k) {
+        int l = 0, r = 0, count = 0;
+        map<int, int> mp;
+        int n = nums.size();
+        while (r < n) {
+            mp[nums[r]]++;
+            while (mp.size() > k) {
+                mp[nums[l]]--;
+                if (mp[nums[l]] == 0)
+                    mp.erase(nums[l]);
+                l++;
+            }
+            count += (r - l) + 1;
+            r++;
+        }
+        return count;
+    }
+    int subarraysWithKDistinct(vector<int>& nums, int k) {
+        return solve(nums, k) - solve(nums, k - 1);
+    }
+
+
+
+
+Minimum window substring
+(i) Brute
+	- TC: O(N^2) SC: O(256)
+
+(ii) Optimal
+	- O(2N) + O(M)
+        int count = 0, minlen = 100000000, startIndex = -1;
+        int l = 0, r = 0;
+
+        int n = s.size();
+        int m = t.size();
+        vector<int> hash(256,0);
+        for(int i=0;i<m;i++) {
+            hash[t[i]]++;
+        }
+        while(r<n) {
+            if(hash[s[r]] > 0) count++;
+            hash[s[r]]--;
+            while(count==m) {
+                if((r-l+1) < minlen) {
+                    minlen = r-l+1;
+                    startIndex = l;
+                }
+                hash[s[l]]++;
+                if(hash[s[l]] > 0) count--;
+                l++;
+            }
+            r++;
+        }
+        return startIndex==-1 ? "" : s.substr(startIndex,minlen);
+
+
+
+10/07/2025
+Maximum Nesting Depth of the parentheses
+ stack<char> st;
+        int ans = 0;
+        // for (auto x : s) {
+        //     if (x == '(') {
+        //         st.push('(');
+        //     } else if (x == ')') {
+        //         int n = st.size();
+        //         ans = max(ans, n);
+        //         st.pop();
+        //     }
+        // }
+
+        int count = 0;
+        for (auto x : s) {
+            if (x == '(') {
+                count++;
+            } else if (x == ')') {
+                ans = max(ans, count);
+                count--;
+            }
+        }
+        return ans;
+
+
+
+count Inversions
+
+class Solution {
+  public:
+      int merge(vector<int> &arr, int low, int mid, int high) {
+        vector<int> temp; 
+        int left = low;   
+        int right = mid + 1; 
+    
+        int ans=0;
+        while (left <= mid && right <= high) {
+            if (arr[left] <= arr[right]) {
+                temp.push_back(arr[left]);
+                left++;
+            }
+            else {
+                temp.push_back(arr[right]);
+                ans+=(mid-left+1);
+                right++;
+            }
+        }
+    
+
+        while (left <= mid) {
+            temp.push_back(arr[left]);
+            left++;
+        }
+    
+        while (right <= high) {
+            temp.push_back(arr[right]);
+            right++;
+        }
+    
+        for (int i = low; i <= high; i++) {
+            arr[i] = temp[i - low];
+        }
+        return ans;
+    }
+
+    int mergeSort(vector<int> &arr, int low, int high) {
+        int count=0;
+        if (low >= high) return count;
+        int mid = (low + high) / 2 ;
+        count+=mergeSort(arr, low, mid);  // left half
+        count+=mergeSort(arr, mid + 1, high); // right half
+        count+= merge(arr, low, mid, high);  // merging sorted halves
+        return count;
+    }
+
+    int inversionCount(vector<int> &arr) {
+        // Code Here
+        return mergeSort(arr,0,arr.size()-1);
+        // return ans;
+    }
+};
+
+
